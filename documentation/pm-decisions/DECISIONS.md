@@ -185,3 +185,12 @@ Decisions made while writing [the plan](PLAN.md). Requirements set by the owner 
 - **Decision:** Keep PM, UI, Dev and QA profiles for GitHub Copilot in `.github/agents/`. They point to the role files in `.claude/agents/`.
 - **Reason:** The owner asked for the agents to appear in that tab. Pointing to one set of role files avoids two versions.
 - **Rejected:** Copying the full role text into both folders.
+
+## D30. Go for the first release
+- **Date:** 2026-12-24
+- **Decision:** Go. The site may be published to GitHub Pages.
+- **Reason:** The release gate is met. No S1 or S2 bug is open, and BUG-01 to BUG-12 are closed after QA's retest. The suite has 110 passed, 0 failed and 6 skipped on Windows, and the checks also pass on GitHub (run 51664090473), which held publishing back because there was no release file. The privacy check came before the first push, and both documentation links open. The owner responded "great work" to the design and asked for GitHub Pages hosting.
+- **Open bugs:** BUG-13 (S3): Firefox can partly cover a focused item. It is never fully hidden, and one arrow key press brings it back. BUG-14 (S4): the agent instructions disagreed about commits. The fix is made and waits for QA's retest. It does not affect the site.
+- **Not tested:** a real phone, a screen reader, Safari, real browser zoom, Lighthouse, an accessibility engine such as axe, link order by keyboard in WebKit, the LinkedIn page itself, the scheduled daily run and the live site. The owner has not yet answered the two review questions, so their recorded defaults apply: release, and keep these gaps listed.
+- **After publishing:** QA checks the live site. An S1 or S2 found there sets `go` to false until it is fixed. That stops new publishing but does not take the site down.
+- **Rejected:** Waiting for the phone and screen reader checks. Automated layout, keyboard and structure checks cover part of that risk, and the phone script needs the live site.
