@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Mockup: Sakshi Patil portfolio</title>
+<!-- Static design mockup, no working logic. Change data-theme to "dark" on <html>. Fonts resolve once docs/assets/fonts/ exists. -->
+<style>
+@font-face{font-family:"Red Hat Display";font-weight:900;src:url("../../../../docs/assets/fonts/red-hat-display-900.woff2") format("woff2")}
+@font-face{font-family:"Red Hat Text";font-weight:400 700;src:url("../../../../docs/assets/fonts/red-hat-text-var.woff2") format("woff2")}
+@font-face{font-family:"Red Hat Mono";font-weight:500;src:url("../../../../docs/assets/fonts/red-hat-mono-500.woff2") format("woff2")}
+</style>
+<style>
+:root{--bg:#fff;--band:#dfe4ff;--panel:#fff;--text:#15152e;--muted:#4a4c6e;--rule:#15152e;--line:#6f7296;--link:#2f4bff;--ok:#0b6b45;--err:#b3261e;--hero:#ffcf24;--hero-t:#15152e;--btn:#15152e;--btn-t:#fff;--btn-hover:#2a2a52;--bar:#2f4bff;--bug:#15152e;--bug-eye:#fff;--bug-pupil:#15152e;--jar-lid:#2f4bff;--focus:#2f4bff;color-scheme:light;--blue:#2f4bff;--coral:#ff6a57;--patch:#ffcf24}
+:root[data-theme="dark"]{--bg:#15152e;--band:#20224a;--panel:#15152e;--text:#f4f5ff;--muted:#b9bddf;--rule:#c9d1ff;--line:#8388b5;--link:#aeb9ff;--ok:#6fdcaa;--err:#ffa79b;--hero:#2f4bff;--hero-t:#fff;--btn:#ffcf24;--btn-t:#15152e;--btn-hover:#ffe17a;--bar:#ffcf24;--bug:#c9d1ff;--bug-eye:#15152e;--bug-pupil:#fff;--jar-lid:#ffcf24;--focus:#ffcf24;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:88px}
+body{background:var(--bg);color:var(--text);font:500 1.0625rem/1.65 "Red Hat Text",system-ui,sans-serif}
+h1,h2,h3,.fig,.rank,.name{font-family:"Red Hat Display","Arial Black",Arial,sans-serif;font-weight:900}
+h2{font-size:clamp(2.5rem,1.75rem + 3.2vw,4.5rem);line-height:1;letter-spacing:0;text-wrap:balance}
+h3,.h3{font-family:"Red Hat Display","Arial Black",Arial,sans-serif;font-weight:900;font-size:clamp(1.625rem,1.4rem + 1vw,2.25rem);line-height:1.1;letter-spacing:.01em;text-wrap:balance}
+.sm{font-size:1.375rem;line-height:1.2;letter-spacing:.02em}
+ul,dl,dd{margin:0;padding:0}ul.plain{list-style:none}
+a{color:var(--link);text-underline-offset:.2em;text-decoration-thickness:2px}
+code,input,.mono{font:500 1.0625rem/1.5 "Red Hat Mono",ui-monospace,Consolas,monospace}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+p,li,dd{text-wrap:pretty}.res .b,.dom,.lead,.role{text-wrap:balance}svg{overflow:visible}.corner{overflow:hidden}
+.muted{color:var(--muted)}.b{font-weight:700}
+.w{width:min(100% - 40px,1200px);margin-inline:auto}
+section{padding-block:72px;position:relative}.after{padding-top:0}
+.body{margin-top:40px}.w>*,.grid>*{min-width:0}
+.grid{display:grid}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border:2px solid var(--btn);border-radius:4px;background:var(--btn);color:var(--btn-t);font:700 1.0625rem/1.2 "Red Hat Text",system-ui,sans-serif;text-decoration:none}
+.btn:hover{background:var(--btn-hover)}
+.btn.sec{background:none;border-color:currentColor;color:inherit}
+.tl{display:inline-block;padding:10px 0;color:inherit;font-weight:700}
+.acts{display:flex;flex-wrap:wrap;gap:12px 16px;margin-top:24px;align-items:center}
+header{height:64px;position:sticky;top:0;z-index:5;background:var(--bg)}
+header .w{display:flex;align-items:center;gap:20px;height:100%}
+.name{font-size:1.25rem;margin-right:auto;color:inherit;text-decoration:none;letter-spacing:.02em}
+nav{display:none;gap:20px}nav a{color:inherit;text-decoration:none;font-weight:700;font-size:.9375rem;line-height:44px}
+summary{list-style:none;font-weight:700;line-height:44px}
+.tog{width:44px;height:44px;border:0;background:none;color:inherit;padding:10px;margin-right:-10px}
+.tog svg{display:block}[data-theme="dark"] .tog svg{transform:rotate(180deg)}
+.hero{background:var(--hero);color:var(--hero-t);padding:28px 0 230px;min-height:clamp(560px,100svh - 104px,820px);overflow:hidden;--bite:var(--bg);--crumb:var(--hero)}
+.hero .w{position:relative;z-index:1}
+h1{font-size:clamp(4.5rem,26vw,14rem);line-height:.84;letter-spacing:.015em;margin-left:-.04em}
+.role{font-weight:700;font-size:clamp(1.25rem,1rem + 1vw,1.75rem);line-height:1.3;margin-top:24px;text-wrap:balance}
+.lead{font-size:clamp(1.125rem,1rem + .5vw,1.375rem);line-height:1.45;margin-top:8px}
+.corner{position:absolute;right:0;bottom:0;width:280px}
+.hb{position:absolute;right:16px;bottom:14px;width:150px;color:var(--bug);transform:rotate(-38deg)}
+.res{border-top:3px solid var(--rule);padding-block:32px;gap:8px 48px}
+.fig{font-size:clamp(3rem,2rem + 4vw,5.5rem);line-height:.95;letter-spacing:-.01em;margin-bottom:12px}
+.bar{position:relative;height:56px;margin-block:8px}
+.bar i{position:absolute;inset:0 auto 0 0;width:62%;border:2px dashed var(--line)}
+.bar b{position:absolute;inset:0 auto 0 0;width:calc(62%*var(--v));background:var(--bar)}
+.bar .bite{position:absolute;width:64px;top:17px;left:calc(62%*var(--v) - 42px);transform:rotate(90deg);--bite:var(--bg)}
+.how{max-width:20em;margin-block:8px}
+.demo{background:var(--band)}.demo .note{margin-top:16px;max-width:60ch}
+.dg{gap:40px}.spec{padding-left:1.2em;margin-top:12px}.spec li+li{margin-top:8px}
+.panel{background:var(--panel);padding:32px 48px 32px 24px;position:relative;--bite:var(--band);overflow:hidden}
+.panel h3{margin-bottom:24px}.panel label{display:block;font-weight:700;margin-bottom:6px}
+.panel input{display:block;width:100%;height:48px;border:2px solid var(--line);border-radius:4px;background:var(--panel);color:var(--text);padding:0 12px}
+.f+.f,.f+.acts{margin-top:20px}.panel .acts{gap:12px}.panel .btn{padding-inline:16px}
+.panel .bite{position:absolute;right:-24px;width:72px;transform:rotate(90deg)}
+.patched{--bite:var(--patch)}
+.msg{margin-top:24px;min-height:88px;font-weight:700}
+.bad input{border-color:var(--err);box-shadow:inset 0 0 0 2px var(--err)}.er{color:var(--err);font-weight:700;margin-top:6px}.good{color:var(--ok)}
+.jar{display:block;width:150px;color:var(--text);--bug-eye:#fff;--bug-pupil:#15152e}
+.jarbox{width:150px}.count{text-align:center;font-weight:700;font-size:1.25rem;margin-top:12px}
+.n0 .jar-bug,.n1 .jar-bug+.jar-bug{display:none}
+.rep{border-top:3px solid var(--rule);padding-block:20px;gap:4px 32px;margin-top:40px}
+.job{border-top:3px solid var(--rule);padding:40px 0 56px;gap:20px 64px}.job:last-child{padding-bottom:0}
+.job h3{margin-bottom:8px}.dom{font-weight:700;font-size:1.25rem;line-height:1.4;max-width:50ch;margin-bottom:20px}
+.job ul{padding-left:1.2em;max-width:62ch}.job li+li{margin-top:14px}.job li::marker{color:var(--link)}
+.blue{--crumb:var(--blue);background:var(--blue);color:#fff;padding:56px 24px 48px;position:relative;--bite:var(--bg);--focus:#fff;gap:24px 64px}
+.blue>.bite{position:absolute;right:24px;top:-1px;width:112px}
+.blue h3,.p2 h3{margin-bottom:8px}.blue .h3{margin-top:24px}.blue .h3+.h3{margin-top:16px}
+.p2{margin-top:64px;gap:48px 64px}.p2 p,.blue p{max-width:62ch}.p2 p+p{margin-top:12px}
+.repo{border-top:3px solid var(--rule);padding-block:24px;gap:8px 32px}.repo a{font-size:1.25rem;overflow-wrap:anywhere}
+.robo{--crumb:var(--coral);background:var(--coral);color:#15152e;--bite:var(--bg);--focus:#15152e;padding-bottom:96px}
+.robo .w{display:grid;gap:32px 64px}.robo p{max-width:60ch}.robo .txt p+p{margin-top:16px}
+.robo .txt .acts{margin-top:24px}
+.air{font-weight:700;font-size:1.5rem;line-height:1.2}.rank{font-size:clamp(9rem,28vw,24rem);line-height:.75;letter-spacing:-.05em;margin:24px 0 0 -.03em}
+.robo>.bite{position:absolute;right:12%;bottom:-1px;width:180px;transform:rotate(180deg)}
+.rolep{font-weight:700;margin-top:16px}
+.skills{gap:24px 64px}.skills dt{margin-bottom:4px}
+.edu{gap:48px 64px}.edu .deg+.deg{margin-top:32px}.edu h3{margin-bottom:8px}.edu li+li{margin-top:12px}.edu li:first-child{margin-top:16px}
+.con{background:var(--hero);color:var(--hero-t)}.con .w{display:grid;gap:40px}.con .jar{color:var(--hero-t)}
+footer .w{display:flex;justify-content:space-between;align-items:center;padding-block:32px;color:var(--muted)}
+@media(min-width:768px){.w{width:min(100% - 80px,1200px)}.hero{padding-bottom:300px}.lead{max-width:24em}.corner{width:460px}.hb{width:240px;right:32px;bottom:28px}}
+@media(min-width:768px){.panel .btn{padding-inline:24px}}
+@media(min-width:1024px){
+section{padding-block:128px}.after{padding-top:0}nav{display:flex}details{display:none}
+.hero{padding:28px 0 48px}
+.res{grid-template-columns:5fr 7fr;align-items:center}
+.dg{grid-template-columns:4fr 5fr 3fr;gap:48px}.panel{padding:40px 72px 40px 40px}.panel .bite{width:104px;right:-35px}.jar{width:100%;max-width:240px}.jarbox{width:100%;max-width:240px}
+.rep{grid-template-columns:repeat(4,1fr)}
+.job{grid-template-columns:4fr 8fr}.job>:first-child{position:sticky;top:104px;align-self:start}
+.blue{padding:64px;grid-template-columns:5fr 6fr}.blue>.bite{width:240px;right:64px}.blue>.r{padding-top:40px}
+.p2{grid-template-columns:7fr 5fr}.repo{grid-template-columns:5fr 6fr 2fr}
+.robo .w{grid-template-columns:5fr 7fr;grid-template-rows:auto 1fr}.robo .hd{grid-column:2}.robo .num{grid-column:1;grid-row:1/3;align-self:center}.robo .txt{grid-column:2}
+.skills{grid-template-columns:1fr 1fr}.skills>div{display:grid;grid-template-columns:14rem 1fr}
+.edu{grid-template-columns:7fr 5fr}
+.con .w{grid-template-columns:9fr 3fr;align-items:end}.con .jar{max-width:220px}
+}
+@media(min-width:1200px){.hero{padding-top:48px}.corner{width:740px}.hb{width:390px;right:64px;bottom:44px}}
+</style></head><body>
+<header><div class="w"><a class="name" href="#top">Sakshi Patil</a><nav aria-label="Sections"><a href="#results">Results</a><a href="#demo">Demo</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#code">Code</a><a href="#robotics">Robotics</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></nav><details><summary>Menu</summary></details><button class="tog" aria-label="Dark theme"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M12 2a10 10 0 0 1 0 20Z"/></svg></button></div></header>
+<main>
+<section class="hero" id="top"><div class="w"><h1>Sakshi<br>Patil</h1><p class="role">QA automation engineer, 3+ years, Massachusetts</p><p class="lead">I break software on purpose, so your users don't do it by accident.</p><p class="acts"><a class="btn" href="https://www.linkedin.com/in/sakshii-patiil">LinkedIn</a><a class="btn sec" href="https://github.com/sakshii-patiil">GitHub</a><a class="tl" href="#demo">Break my demo form</a></p></div><svg class="corner"  aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+<path fill="var(--bite,#fff)" d="M690 111A51 51 0 0 0 598 114A51 51 0 0 0 509 137A51 51 0 0 0 427 178A51 51 0 0 0 356 236A51 51 0 0 0 298 307A51 51 0 0 0 257 389A51 51 0 0 0 234 478A51 51 0 0 0 231 570V600H760V80Z"/>
+<path fill="var(--crumb,#ffcf24)" d="M604 432l22-8 12 20-20 14-18-8ZM250 492l14-4 6 14-14 8-10-8ZM528 186l20-6 10 16-16 14-18-8ZM606 268l12-2 4 12-12 6-8-8ZM300 486l20-8 10 18-18 12-14-8Z"/>
+</svg><svg class="hb"  aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" color="#15152e">
+<g fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+<path d="M64 112 34 92 24 62M54 150H22L8 172M66 186 40 206 38 230"/>
+<path d="M176 112 208 98 224 74M188 150 218 158 234 140M178 188 204 212 198 234"/>
+<path stroke-width="7" d="M98 46Q90 22 66 20M142 46Q152 26 178 30"/>
+</g>
+<g fill="currentColor"><circle cx="64" cy="20" r="8"/><circle cx="180" cy="31" r="8"/>
+<path d="M108 40Q98 22 114 12 112 26 120 32 128 26 126 12 142 22 132 40Z"/>
+<ellipse cx="120" cy="64" rx="42" ry="33"/><path d="M66 112Q72 78 120 78T174 112Z"/><ellipse cx="120" cy="160" rx="50" ry="66"/></g>
+<path fill="#c9d1ff" d="M124 112 188 214Q160 238 124 226Z"/>
+<path fill="#ff6a57" d="M117 98C68 96 44 128 46 164 48 204 80 230 117 230Z"/>
+<path fill="#ff6a57" d="M123 98C172 96 196 128 194 164 192 204 160 230 123 230Z" transform="rotate(-13 123 98)"/>
+<g fill="#15152e"><circle cx="88" cy="134" r="14"/><circle cx="70" cy="174" r="11"/><circle cx="99" cy="199" r="12"/><circle cx="165" cy="123" r="13"/><circle cx="160" cy="203" r="11"/></g>
+<path fill="none" stroke="#15152e" stroke-width="9" stroke-linecap="round" d="m178 152 18 18m0-18-18 18"/>
+<g fill="var(--bug-eye,#fff)"><circle cx="102" cy="58" r="10"/><circle cx="138" cy="58" r="10"/></g>
+<g fill="var(--bug-pupil,#15152e)"><circle cx="104" cy="54" r="5"/><circle cx="140" cy="54" r="5"/></g>
+</svg></section>
+<section id="results"><div class="w"><h2>Results</h2><div class="body"><div class="res grid"><div><h3 class="fig">2 hours</h3><p class="b">Full regression run, down from multiple days</p><p class="muted">EdPlus at Arizona State University</p></div><div><div class="bar" aria-hidden="true" style="--v:0.12"><b></b><i></i><svg class="bite"  aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40">
+<path fill="var(--bite,#fff)" d="M13 0A12 12 0 0 0 29 15A12 12 0 0 0 49 23A12 12 0 0 0 71 23A12 12 0 0 0 91 15A12 12 0 0 0 107 0V-4H0Z"/>
+<path fill="var(--crumb,none)" d="m34-13 9-4 5 8-8 6-7-3ZM62-26l6-2 3 6-6 4-5-4ZM80-10l7-2 3 6-6 5-6-3Z"/>
+</svg></div><p>88% shorter</p></div></div><div class="res grid"><div><h3 class="fig">31% fewer</h3><p class="b">Post-release trade settlement defects</p><p class="muted">State Street</p></div><div><div class="bar" aria-hidden="true" style="--v:0.69"><b></b><i></i><svg class="bite"  aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40">
+<path fill="var(--bite,#fff)" d="M13 0A12 12 0 0 0 29 15A12 12 0 0 0 49 23A12 12 0 0 0 71 23A12 12 0 0 0 91 15A12 12 0 0 0 107 0V-4H0Z"/>
+<path fill="var(--crumb,none)" d="m34-13 9-4 5 8-8 6-7-3ZM62-26l6-2 3 6-6 4-5-4ZM80-10l7-2 3 6-6 5-6-3Z"/>
+</svg></div></div></div><div class="res grid"><div><h3 class="fig">55% more</h3><p class="b">Automated regression coverage across core clinical modules</p><p class="muted">Deloitte</p></div><p class="h3 how">Built on a <span style="white-space:nowrap">data-driven</span> framework in Selenium WebDriver, Java and TestNG</p></div><p class="muted">In the two bars, the dashed outline is before and the solid part is after.</p></div></div></section>
+<section class="demo" id="demo"><div class="w"><h2>Break this form</h2><p class="note">Demo: a made-up form with bugs I planted. Nothing you type is sent or saved.</p><div class="dg grid body"><div><h3>The spec</h3><ul class="spec"><li>Name is required and cannot be only spaces.</li><li>Seats must be a whole number from 1 to 10.</li></ul></div><div class="panel"><h3>Book a workshop</h3><div class="f"><label>Name<input value="Ada"></label></div><div class="f"><label>Seats<input value="0"></label></div><p class="acts"><button class="btn">Submit</button><button class="btn sec">Hint</button><button class="tl" style="border:0;background:none;font:inherit;font-weight:700;text-decoration:underline">Reset</button></p><p class="msg ">Booked. The spec says it should be rejected. You found a bug: Zero seats accepted.</p><svg class="bite patched" style="top:15%" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40">
+<path fill="var(--bite,#fff)" d="M13 0A12 12 0 0 0 29 15A12 12 0 0 0 49 23A12 12 0 0 0 71 23A12 12 0 0 0 91 15A12 12 0 0 0 107 0V-4H0Z"/>
+<path fill="var(--crumb,none)" d="m34-13 9-4 5 8-8 6-7-3ZM62-26l6-2 3 6-6 4-5-4ZM80-10l7-2 3 6-6 5-6-3Z"/>
+</svg><svg class="bite" style="top:45%" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40">
+<path fill="var(--bite,#fff)" d="M13 0A12 12 0 0 0 29 15A12 12 0 0 0 49 23A12 12 0 0 0 71 23A12 12 0 0 0 91 15A12 12 0 0 0 107 0V-4H0Z"/>
+<path fill="var(--crumb,none)" d="m34-13 9-4 5 8-8 6-7-3ZM62-26l6-2 3 6-6 4-5-4ZM80-10l7-2 3 6-6 5-6-3Z"/>
+</svg><svg class="bite" style="top:75%" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40">
+<path fill="var(--bite,#fff)" d="M13 0A12 12 0 0 0 29 15A12 12 0 0 0 49 23A12 12 0 0 0 71 23A12 12 0 0 0 91 15A12 12 0 0 0 107 0V-4H0Z"/>
+<path fill="var(--crumb,none)" d="m34-13 9-4 5 8-8 6-7-3ZM62-26l6-2 3 6-6 4-5-4ZM80-10l7-2 3 6-6 5-6-3Z"/>
+</svg></div><div class="jarbox n1"><svg class="jar"  aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320" color="#15152e">
+<path fill="#c9d1ff" d="M70 58H170V74C170 88 212 94 212 128V276Q212 306 182 306H58Q28 306 28 276V128C28 94 70 88 70 74Z"/>
+<path fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" d="M48 132V196"/>
+<g class="jar-bug" id="jar-bug-1" color="#15152e"><g transform="translate(41 212) scale(.34) rotate(-24 120 120)">
+<g fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+<path d="M64 112 34 92 24 62M54 150H22L8 172M66 186 40 206 38 230"/>
+<path d="M176 112 208 98 224 74M188 150 218 158 234 140M178 188 204 212 198 234"/>
+<path stroke-width="7" d="M98 46Q90 22 66 20M142 46Q152 26 178 30"/>
+</g>
+<g fill="currentColor"><circle cx="64" cy="20" r="8"/><circle cx="180" cy="31" r="8"/>
+<path d="M108 40Q98 22 114 12 112 26 120 32 128 26 126 12 142 22 132 40Z"/>
+<ellipse cx="120" cy="64" rx="42" ry="33"/><path d="M66 112Q72 78 120 78T174 112Z"/><ellipse cx="120" cy="160" rx="50" ry="66"/></g>
+<path fill="#c9d1ff" d="M124 112 188 214Q160 238 124 226Z"/>
+<path fill="#ff6a57" d="M117 98C68 96 44 128 46 164 48 204 80 230 117 230Z"/>
+<path fill="#ff6a57" d="M123 98C172 96 196 128 194 164 192 204 160 230 123 230Z" transform="rotate(-13 123 98)"/>
+<g fill="#15152e"><circle cx="88" cy="134" r="14"/><circle cx="70" cy="174" r="11"/><circle cx="99" cy="199" r="12"/><circle cx="165" cy="123" r="13"/><circle cx="160" cy="203" r="11"/></g>
+<path fill="none" stroke="#15152e" stroke-width="9" stroke-linecap="round" d="m178 152 18 18m0-18-18 18"/>
+<g fill="var(--bug-eye,#fff)"><circle cx="102" cy="58" r="10"/><circle cx="138" cy="58" r="10"/></g>
+<g fill="var(--bug-pupil,#15152e)"><circle cx="104" cy="54" r="5"/><circle cx="140" cy="54" r="5"/></g>
+</g></g>
+<g class="jar-bug" id="jar-bug-2" color="#15152e"><g transform="translate(119 208) scale(.34) rotate(28 120 120)">
+<g fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+<path d="M64 112 34 92 24 62M54 150H22L8 172M66 186 40 206 38 230"/>
+<path d="M176 112 208 98 224 74M188 150 218 158 234 140M178 188 204 212 198 234"/>
+<path stroke-width="7" d="M98 46Q90 22 66 20M142 46Q152 26 178 30"/>
+</g>
+<g fill="currentColor"><circle cx="64" cy="20" r="8"/><circle cx="180" cy="31" r="8"/>
+<path d="M108 40Q98 22 114 12 112 26 120 32 128 26 126 12 142 22 132 40Z"/>
+<ellipse cx="120" cy="64" rx="42" ry="33"/><path d="M66 112Q72 78 120 78T174 112Z"/><ellipse cx="120" cy="160" rx="50" ry="66"/></g>
+<path fill="#c9d1ff" d="M124 112 188 214Q160 238 124 226Z"/>
+<path fill="#ff6a57" d="M117 98C68 96 44 128 46 164 48 204 80 230 117 230Z"/>
+<path fill="#ff6a57" d="M123 98C172 96 196 128 194 164 192 204 160 230 123 230Z" transform="rotate(-13 123 98)"/>
+<g fill="#15152e"><circle cx="88" cy="134" r="14"/><circle cx="70" cy="174" r="11"/><circle cx="99" cy="199" r="12"/><circle cx="165" cy="123" r="13"/><circle cx="160" cy="203" r="11"/></g>
+<path fill="none" stroke="#15152e" stroke-width="9" stroke-linecap="round" d="m178 152 18 18m0-18-18 18"/>
+<g fill="var(--bug-eye,#fff)"><circle cx="102" cy="58" r="10"/><circle cx="138" cy="58" r="10"/></g>
+<g fill="var(--bug-pupil,#15152e)"><circle cx="104" cy="54" r="5"/><circle cx="140" cy="54" r="5"/></g>
+</g></g>
+<g class="jar-bug" id="jar-bug-3" color="#15152e"><g transform="translate(80 130) scale(.34) rotate(10 120 120)">
+<g fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+<path d="M64 112 34 92 24 62M54 150H22L8 172M66 186 40 206 38 230"/>
+<path d="M176 112 208 98 224 74M188 150 218 158 234 140M178 188 204 212 198 234"/>
+<path stroke-width="7" d="M98 46Q90 22 66 20M142 46Q152 26 178 30"/>
+</g>
+<g fill="currentColor"><circle cx="64" cy="20" r="8"/><circle cx="180" cy="31" r="8"/>
+<path d="M108 40Q98 22 114 12 112 26 120 32 128 26 126 12 142 22 132 40Z"/>
+<ellipse cx="120" cy="64" rx="42" ry="33"/><path d="M66 112Q72 78 120 78T174 112Z"/><ellipse cx="120" cy="160" rx="50" ry="66"/></g>
+<path fill="#c9d1ff" d="M124 112 188 214Q160 238 124 226Z"/>
+<path fill="#ff6a57" d="M117 98C68 96 44 128 46 164 48 204 80 230 117 230Z"/>
+<path fill="#ff6a57" d="M123 98C172 96 196 128 194 164 192 204 160 230 123 230Z" transform="rotate(-13 123 98)"/>
+<g fill="#15152e"><circle cx="88" cy="134" r="14"/><circle cx="70" cy="174" r="11"/><circle cx="99" cy="199" r="12"/><circle cx="165" cy="123" r="13"/><circle cx="160" cy="203" r="11"/></g>
+<path fill="none" stroke="#15152e" stroke-width="9" stroke-linecap="round" d="m178 152 18 18m0-18-18 18"/>
+<g fill="var(--bug-eye,#fff)"><circle cx="102" cy="58" r="10"/><circle cx="138" cy="58" r="10"/></g>
+<g fill="var(--bug-pupil,#15152e)"><circle cx="104" cy="54" r="5"/><circle cx="140" cy="54" r="5"/></g>
+</g></g>
+<path fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="round" d="M70 58H170V74C170 88 212 94 212 128V276Q212 306 182 306H58Q28 306 28 276V128C28 94 70 88 70 74Z"/>
+<rect x="54" y="14" width="132" height="44" rx="8" fill="var(--jar-lid,#2f4bff)"/>
+<g fill="#15152e"><circle cx="92" cy="36" r="6"/><circle cx="120" cy="36" r="6"/><circle cx="148" cy="36" r="6"/></g>
+</svg><p class="count">1 of 3 found</p></div></div><div class="rep grid"><h3 class="sm">Zero seats accepted</h3><p>Boundary</p><p>Input: <code>0</code></p><p>Expected: rejected, seats start at 1<br>Actual: booked</p></div></div></section>
+<section id="experience"><div class="w"><h2>Experience</h2><div class="body">
+<div class="job grid"><div><h3>State Street</h3><p class="b">QA Automation Engineer</p><p class="muted">Massachusetts, USA<br>July 2026 to present</p></div><div><p class="dom">Finance: multi-currency trade settlement and custody balances.</p><ul><li>I built a modular UI and API regression framework in Playwright, TypeScript and REST Assured, using the Page Object Model.</li><li>Smoke and API suites run on every pull request, with parallel test stages in Jenkins and GitHub Actions, Docker and Allure reports.</li><li>My PostgreSQL and Oracle SQL checks on ledger entries, FIX message payloads and end-of-day reconciliation <b>cut manual reconciliation audit time by 42%</b>.</li><li>With quantitative analysts and product owners, I turned margin calculation rules into negative and boundary API tests in Postman and REST Assured, <b>reducing post-release trade settlement defects by 31%</b>.</li><li>I watched latency and API errors in Dynatrace and the ELK Stack during staging load runs, and isolated race conditions in asynchronous order routing before production.</li></ul></div></div>
+<div class="job grid"><div><h3>EdPlus at Arizona State University</h3><p class="b">QA Automation Engineer</p><p class="muted">Tempe, AZ, USA<br>November 2025 to May 2026</p></div><div><p class="dom">Education: student onboarding, course registration and adaptive learning.</p><ul><li>My Playwright, TypeScript and Python end-to-end suite across Chromium, Firefox and WebKit <b>cut full regression from multiple days to 2 hours, an 88% reduction</b>.</li><li>I built an AI testing agent in Python that parses user stories, generates edge-case scenarios and assists with locator maintenance. It made test creation and script maintenance <b>35% more efficient</b>, and a person reviews its suggestions.</li><li>Playwright UI and Postman API checks in GitHub Actions gate pull requests and hotfixes. <b>Zero critical P1 defects escaped</b> into live enrollment cycles.</li><li>I verified responsive behavior, assessment components and keyboard navigation with UI/UX designers.</li><li>I documented root causes in Jira and Confluence with execution traces and HAR logs.</li></ul></div></div>
+<div class="job grid"><div><h3>Deloitte</h3><p class="b">Software Verification Engineer</p><p class="muted">India<br>September 2022 to July 2024</p></div><div><p class="dom">Healthcare: patient onboarding, appointments, billing and diagnostic reports.</p><ul><li>My data-driven Selenium WebDriver, Java and TestNG framework <b>expanded automated regression coverage across core clinical modules by 55%</b>.</li><li>I tested registration, billing and lab-result APIs in Postman and REST Assured with negative and boundary cases, supporting HIPAA-aligned access controls.</li><li>I wrote SQL checks on demographics, claim statuses and appointment slots, with isolated records for parallel runs.</li><li>Jenkins nightly sanity and regression suites, daily failure triage and Jira defect tracking <b>cut release sign-off delays by 28%</b>.</li><li>Exploratory and cross-browser testing in Chrome, Firefox and Edge found high-severity session-timeout and form-validation defects before hospital rollouts.</li></ul></div></div>
+</div></div></section>
+<section class="after" id="projects"><div class="w"><h2>Projects</h2><div class="body"><div class="blue grid"><svg class="bite"  aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40">
+<path fill="var(--bite,#fff)" d="M13 0A12 12 0 0 0 29 15A12 12 0 0 0 49 23A12 12 0 0 0 71 23A12 12 0 0 0 91 15A12 12 0 0 0 107 0V-4H0Z"/>
+<path fill="var(--crumb,none)" d="m34-13 9-4 5 8-8 6-7-3ZM62-26l6-2 3 6-6 4-5-4ZM80-10l7-2 3 6-6 5-6-3Z"/>
+</svg><div><h3>AI-Assisted Test Case Generation</h3><p>February 2026 to present</p><p class="b">Python, Claude API, OpenAI API</p></div><div class="r"><p>I built this to turn user stories into happy-path, negative, boundary and edge cases. After human review against requirements, they export as TestRail-ready CSV.</p><p class="h3">40% less test design time</p><p class="h3">25% more edge-case coverage than hand-written suites</p></div></div>
+<div class="p2 grid"><div><h3>Cloud-Native API Automation Framework</h3><p class="muted">August to December 2024</p><p>API tests run on every code push, in isolated environments provisioned with Terraform. SNS sends pass/fail notifications, Allure presents the results and S3 stores the artifacts.</p><p class="b">Java, REST Assured, TestNG, AWS CodeBuild, Terraform, SNS, S3, Allure</p></div><div><h3>Cross-Platform Mobile App Testing</h3><p class="muted">August to December 2024</p><p>35+ iOS and Android scenarios across 6 device configurations, run in CI on every build. They surfaced 12 device-specific rendering defects that desktop testing missed.</p><p class="b">Appium, Python</p></div></div></div></div></section>
+<section class="after" id="code"><div class="w"><h2>Code</h2><p style="margin-top:16px">Public repositories on my GitHub.</p><div class="body"><div class="repo grid"><h3 style="font:inherit;letter-spacing:0"><a class="mono" href="https://github.com/sakshii-patiil/agentic-test-generator">agentic-test-generator</a></h3><p>Parses Gherkin/BDD feature files and emits parametrized PyTest cases using Claude tool calling.</p><p class="muted">Python</p></div><div class="repo grid"><h3 style="font:inherit;letter-spacing:0"><a class="mono" href="https://github.com/sakshii-patiil/subscription-e2e">subscription-e2e</a></h3><p>Playwright and pytest suite for a subscription lifecycle: sign-up, Stripe test-mode payment, upgrade, cancellation.</p><p class="muted">Python</p></div><div class="repo grid"><h3 style="font:inherit;letter-spacing:0"><a class="mono" href="https://github.com/sakshii-patiil/ad-delivery-validator">ad-delivery-validator</a></h3><p>REST Assured and TestNG contract tests for VAST/VMAP ad delivery, with a JMeter load test plan.</p><p class="muted">Java</p></div><div class="repo grid"><h3 style="font:inherit;letter-spacing:0"><a class="mono" href="https://github.com/sakshii-patiil/data-pipeline-validator">data-pipeline-validator</a></h3><p>pytest checks for an ETL pipeline: schema contracts, row-count parity, duplicate keys.</p><p class="muted">Python, Snowflake</p></div></div></div></section>
+<section class="robo" id="robotics"><div class="w"><div class="hd"><h2>Robotics</h2><p class="rolep">Vice Captain and Head of Programming, Robocon Team Rudra</p><p>Pune, India, December 2021 to July 2024</p></div><div class="num"><p class="air">All India Rank</p><p class="rank">5</p></div><div class="txt"><p>I led a 40+ member team, and together we reached All India Rank 5 at Robocon India 2024. The team also placed first in Stage 1 documentation, with 100/100.</p><p>I integrated and tested LiDAR, IR and ultrasonic sensors and optical encoders, and debugged UART, I2C and SPI between ESP32 and Teensy.</p><p>I wrote autonomous navigation in C++ on Arduino, tuned an odometry drive on Teensy 4.1, and designed an ESP32 PCB and motor-driver PCBs that cut wiring complexity by 30%.</p><p class="acts"><a class="btn sec" href="https://claude.ai/artifact/4ZnY9o9cvf4oSpex2YfQHD">Watch my intro film</a></p></div></div><svg class="bite"  aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40">
+<path fill="var(--bite,#fff)" d="M13 0A12 12 0 0 0 29 15A12 12 0 0 0 49 23A12 12 0 0 0 71 23A12 12 0 0 0 91 15A12 12 0 0 0 107 0V-4H0Z"/>
+<path fill="var(--crumb,none)" d="m34-13 9-4 5 8-8 6-7-3ZM62-26l6-2 3 6-6 4-5-4ZM80-10l7-2 3 6-6 5-6-3Z"/>
+</svg></section>
+<section id="skills"><div class="w"><h2>Skills</h2><dl class="skills grid body"><div><dt class="h3 sm">Languages</dt><dd>Python, Java, TypeScript, C++, SQL</dd></div><div><dt class="h3 sm">Automation</dt><dd>Playwright, Selenium, Appium, REST Assured, TestNG, Page Object Model</dd></div><div><dt class="h3 sm">Testing</dt><dd>UI, API, end-to-end, regression, smoke, sanity, exploratory, cross-browser, mobile, negative, boundary, load</dd></div><div><dt class="h3 sm">API and protocols</dt><dd>Postman, REST, FIX</dd></div><div><dt class="h3 sm">AI testing</dt><dd>Claude API, OpenAI API, prompt engineering, AI test agents</dd></div><div><dt class="h3 sm">Databases</dt><dd>PostgreSQL, Oracle</dd></div><div><dt class="h3 sm">CI/CD and cloud</dt><dd>Jenkins, GitHub Actions, Docker, Terraform, AWS (CodeBuild, S3, SNS)</dd></div><div><dt class="h3 sm">Tracking</dt><dd>Jira, Confluence, TestRail, Allure</dd></div><div><dt class="h3 sm">Monitoring</dt><dd>Dynatrace, ELK Stack, HAR logs</dd></div><div><dt class="h3 sm">Hardware</dt><dd>ESP32, Teensy, Arduino, UART, I2C, SPI, PCB testing</dd></div></dl></div></section>
+<section class="after" id="education"><div class="w"><h2>Education</h2><div class="edu grid body"><div><div class="deg"><h3>MS in Computer Engineering</h3><p>Arizona State University</p><p class="muted">May 2026</p></div><div class="deg"><h3>BE in Computer Engineering</h3><p>Savitribai Phule Pune University</p><p class="muted">May 2024</p></div></div><div><h3>Certifications</h3><ul class="plain"><li>TestMu AI Software Testing Professional Certificate</li><li>Cisco CCNA: Introduction to Networks</li><li>Extreme Networks Associate</li></ul></div></div></div></section>
+<section class="con" id="contact"><div class="w"><div><h2>Hiring for QA automation? Send me a message.</h2><p class="acts"><a class="btn" href="https://www.linkedin.com/in/sakshii-patiil">LinkedIn</a><a class="btn sec" href="https://github.com/sakshii-patiil">GitHub</a></p></div><svg class="jar"  aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320" color="#15152e">
+<path fill="#c9d1ff" d="M70 58H170V74C170 88 212 94 212 128V276Q212 306 182 306H58Q28 306 28 276V128C28 94 70 88 70 74Z"/>
+<path fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" d="M48 132V196"/>
+<g class="jar-bug" color="#15152e"><g transform="translate(41 212) scale(.34) rotate(-24 120 120)">
+<g fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+<path d="M64 112 34 92 24 62M54 150H22L8 172M66 186 40 206 38 230"/>
+<path d="M176 112 208 98 224 74M188 150 218 158 234 140M178 188 204 212 198 234"/>
+<path stroke-width="7" d="M98 46Q90 22 66 20M142 46Q152 26 178 30"/>
+</g>
+<g fill="currentColor"><circle cx="64" cy="20" r="8"/><circle cx="180" cy="31" r="8"/>
+<path d="M108 40Q98 22 114 12 112 26 120 32 128 26 126 12 142 22 132 40Z"/>
+<ellipse cx="120" cy="64" rx="42" ry="33"/><path d="M66 112Q72 78 120 78T174 112Z"/><ellipse cx="120" cy="160" rx="50" ry="66"/></g>
+<path fill="#c9d1ff" d="M124 112 188 214Q160 238 124 226Z"/>
+<path fill="#ff6a57" d="M117 98C68 96 44 128 46 164 48 204 80 230 117 230Z"/>
+<path fill="#ff6a57" d="M123 98C172 96 196 128 194 164 192 204 160 230 123 230Z" transform="rotate(-13 123 98)"/>
+<g fill="#15152e"><circle cx="88" cy="134" r="14"/><circle cx="70" cy="174" r="11"/><circle cx="99" cy="199" r="12"/><circle cx="165" cy="123" r="13"/><circle cx="160" cy="203" r="11"/></g>
+<path fill="none" stroke="#15152e" stroke-width="9" stroke-linecap="round" d="m178 152 18 18m0-18-18 18"/>
+<g fill="var(--bug-eye,#fff)"><circle cx="102" cy="58" r="10"/><circle cx="138" cy="58" r="10"/></g>
+<g fill="var(--bug-pupil,#15152e)"><circle cx="104" cy="54" r="5"/><circle cx="140" cy="54" r="5"/></g>
+</g></g>
+<g class="jar-bug" color="#15152e"><g transform="translate(119 208) scale(.34) rotate(28 120 120)">
+<g fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+<path d="M64 112 34 92 24 62M54 150H22L8 172M66 186 40 206 38 230"/>
+<path d="M176 112 208 98 224 74M188 150 218 158 234 140M178 188 204 212 198 234"/>
+<path stroke-width="7" d="M98 46Q90 22 66 20M142 46Q152 26 178 30"/>
+</g>
+<g fill="currentColor"><circle cx="64" cy="20" r="8"/><circle cx="180" cy="31" r="8"/>
+<path d="M108 40Q98 22 114 12 112 26 120 32 128 26 126 12 142 22 132 40Z"/>
+<ellipse cx="120" cy="64" rx="42" ry="33"/><path d="M66 112Q72 78 120 78T174 112Z"/><ellipse cx="120" cy="160" rx="50" ry="66"/></g>
+<path fill="#c9d1ff" d="M124 112 188 214Q160 238 124 226Z"/>
+<path fill="#ff6a57" d="M117 98C68 96 44 128 46 164 48 204 80 230 117 230Z"/>
+<path fill="#ff6a57" d="M123 98C172 96 196 128 194 164 192 204 160 230 123 230Z" transform="rotate(-13 123 98)"/>
+<g fill="#15152e"><circle cx="88" cy="134" r="14"/><circle cx="70" cy="174" r="11"/><circle cx="99" cy="199" r="12"/><circle cx="165" cy="123" r="13"/><circle cx="160" cy="203" r="11"/></g>
+<path fill="none" stroke="#15152e" stroke-width="9" stroke-linecap="round" d="m178 152 18 18m0-18-18 18"/>
+<g fill="var(--bug-eye,#fff)"><circle cx="102" cy="58" r="10"/><circle cx="138" cy="58" r="10"/></g>
+<g fill="var(--bug-pupil,#15152e)"><circle cx="104" cy="54" r="5"/><circle cx="140" cy="54" r="5"/></g>
+</g></g>
+<g class="jar-bug" color="#15152e"><g transform="translate(80 130) scale(.34) rotate(10 120 120)">
+<g fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+<path d="M64 112 34 92 24 62M54 150H22L8 172M66 186 40 206 38 230"/>
+<path d="M176 112 208 98 224 74M188 150 218 158 234 140M178 188 204 212 198 234"/>
+<path stroke-width="7" d="M98 46Q90 22 66 20M142 46Q152 26 178 30"/>
+</g>
+<g fill="currentColor"><circle cx="64" cy="20" r="8"/><circle cx="180" cy="31" r="8"/>
+<path d="M108 40Q98 22 114 12 112 26 120 32 128 26 126 12 142 22 132 40Z"/>
+<ellipse cx="120" cy="64" rx="42" ry="33"/><path d="M66 112Q72 78 120 78T174 112Z"/><ellipse cx="120" cy="160" rx="50" ry="66"/></g>
+<path fill="#c9d1ff" d="M124 112 188 214Q160 238 124 226Z"/>
+<path fill="#ff6a57" d="M117 98C68 96 44 128 46 164 48 204 80 230 117 230Z"/>
+<path fill="#ff6a57" d="M123 98C172 96 196 128 194 164 192 204 160 230 123 230Z" transform="rotate(-13 123 98)"/>
+<g fill="#15152e"><circle cx="88" cy="134" r="14"/><circle cx="70" cy="174" r="11"/><circle cx="99" cy="199" r="12"/><circle cx="165" cy="123" r="13"/><circle cx="160" cy="203" r="11"/></g>
+<path fill="none" stroke="#15152e" stroke-width="9" stroke-linecap="round" d="m178 152 18 18m0-18-18 18"/>
+<g fill="var(--bug-eye,#fff)"><circle cx="102" cy="58" r="10"/><circle cx="138" cy="58" r="10"/></g>
+<g fill="var(--bug-pupil,#15152e)"><circle cx="104" cy="54" r="5"/><circle cx="140" cy="54" r="5"/></g>
+</g></g>
+<path fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="round" d="M70 58H170V74C170 88 212 94 212 128V276Q212 306 182 306H58Q28 306 28 276V128C28 94 70 88 70 74Z"/>
+<rect x="54" y="14" width="132" height="44" rx="8" fill="var(--jar-lid,#2f4bff)"/>
+<g fill="#15152e"><circle cx="92" cy="36" r="6"/><circle cx="120" cy="36" r="6"/><circle cx="148" cy="36" r="6"/></g>
+</svg></div></section>
+</main><footer><div class="w"><span>Sakshi Patil</span><a href="#top">Back to top</a></div></footer>
+</body></html>

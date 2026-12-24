@@ -1,0 +1,64 @@
+# Writes documentation/daily-updates/YYYY-MM-DD.md every evening, from repository facts only.
+# The work is in scripts/daily_update.py. See its first lines for how notes by people are kept.
+name: Daily update
+
+on:
+  schedule:
+    # 9:07 PM in New York, summer and winter. The start of an hour is a busy time, when
+    # GitHub may start a run late or drop it. The script allows for a late start, and each
+    # run also completes the entry for the day before.
+    - cron: "7 21 * * *"
+      timezone: "America/New_York"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: daily-update
+  cancel-in-progress: false
+
+jobs:
+  write:
+    name: Write the entry
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # commit the entry
+      issues: read
+      actions: read # workflow results
+    steps:
+      # Keeps the token for "git push" below. No other code from outside the repository runs here.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - name: Write and commit
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SITE_URL: https://sakshii-patiil.github.io/
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # If someone pushes to main meanwhile, start again from the new main. The entry is
+          # written afresh each time, so there is never a merge conflict to resolve.
+          for attempt in 1 2 3 4 5; do
+            git fetch --depth=1 origin main
+            git reset --hard FETCH_HEAD
+            python3 scripts/daily_update.py
+            git add documentation/daily-updates
+            if git diff --cached --quiet; then
+              echo "The entry is already up to date."
+              exit 0
+            fi
+            newest=$(git diff --cached --name-only | sort | tail -n 1)
+            git commit -m "Daily update: $(basename "$newest" .md)"
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push attempt $attempt did not go through."
+            sleep $((attempt * 5))
+          done
+          echo "::error::Could not push the daily update after 5 attempts."
+          exit 1

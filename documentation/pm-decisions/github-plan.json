@@ -1,0 +1,382 @@
+{
+  "labels": [
+    {
+      "name": "pm",
+      "color": "2F4BFF",
+      "description": "Planning, decisions and release calls"
+    },
+    {
+      "name": "ui",
+      "color": "C9D1FF",
+      "description": "Design and mockups"
+    },
+    {
+      "name": "dev",
+      "color": "15152E",
+      "description": "Site code and workflows"
+    },
+    {
+      "name": "qa",
+      "color": "FFCF24",
+      "description": "Testing, audits and retests"
+    },
+    {
+      "name": "owner",
+      "color": "FF6A57",
+      "description": "Needs a decision or action from the owner"
+    },
+    {
+      "name": "blocked",
+      "color": "6E7781",
+      "description": "Waiting on something else"
+    },
+    {
+      "name": "bug",
+      "color": "D73A4A",
+      "description": "Defect found in the site"
+    },
+    {
+      "name": "S1",
+      "color": "B60205",
+      "description": "Blocker"
+    },
+    {
+      "name": "S2",
+      "color": "D93F0B",
+      "description": "Major"
+    },
+    {
+      "name": "S3",
+      "color": "FBCA04",
+      "description": "Minor"
+    },
+    {
+      "name": "S4",
+      "color": "D4D4D4",
+      "description": "Cosmetic"
+    }
+  ],
+  "milestones": [
+    {
+      "title": "Release 1",
+      "description": "The portfolio site is built, audited, approved and live.",
+      "state": "open"
+    },
+    {
+      "title": "After release",
+      "description": "Work that starts once the site is live.",
+      "state": "open"
+    }
+  ],
+  "issues": [
+    {
+      "title": "Write the plan and decision log",
+      "body": "## Goal\nGive design, development and testing one agreed source for scope and quality.\n\n## Acceptance criteria\n- [x] The plan has numbered requirements with owners and acceptance criteria\n- [x] The release gate and out-of-scope list are written\n- [x] Decisions are logged with date, reason and rejected alternatives\n- [x] The owner's feedback on mockup 1 and the login page case are included\n\n## Notes\nFinished on 2026-12-24, before this issue was created. Both documents stay open to dated changes.\n\n## Requirements\nAll requirements in [the plan](https://github.com/sakshii-patiil/sakshii-patiil.github.io/blob/main/documentation/pm-decisions/PLAN.md)",
+      "labels": [
+        "pm"
+      ],
+      "milestone": "Release 1",
+      "state": "done"
+    },
+    {
+      "title": "Design round 1",
+      "body": "## Goal\nGive the owner a first design to react to.\n\n## Acceptance criteria\n- [x] Design spec written\n- [x] Mockups made for phone and desktop, light and dark\n- [x] Owner feedback received\n\n## Notes\nFinished on 2026-12-24, before this issue was created. The owner liked it and asked for more depth: one critical bug end to end, stronger reporting and documentation, and AI in testing. That led to round 2.\n\n## Requirements\nR4, R5 in [the plan](https://github.com/sakshii-patiil/sakshii-patiil.github.io/blob/main/documentation/pm-decisions/PLAN.md)",
+      "labels": [
+        "ui",
+        "owner"
+      ],
+      "milestone": "Release 1",
+      "state": "done"
+    },
+    {
+      "title": "Design round 2: the login case file",
+      "body": "## Goal\nFollow one critical bug from user story to automation.\n\n## Acceptance criteria\n- [x] All nine case stages designed for phone and desktop\n- [x] Reporting and AI sections designed\n- [x] Light, dark and 404 designs included\n- [x] Shown to the owner, who answered \"great work\" and requested no changes\n\n## Notes\nFinished on 2026-12-24, before this issue was created.\n\n## Requirements\nR4, R5, and the design side of R6, R7, R8, R11, R15 and R16 in [the plan](https://github.com/sakshii-patiil/sakshii-patiil.github.io/blob/main/documentation/pm-decisions/PLAN.md)",
+      "labels": [
+        "ui",
+        "owner"
+      ],
+      "milestone": "Release 1",
+      "state": "done"
+    },
+    {
+      "title": "Build the first version of the site",
+      "body": "## Goal\nTurn the plan and round 2 design into a static site.\n\n## Acceptance criteria\n- [x] All 11 sections built\n- [x] Case stepper and both decisions work, and the case is readable without JavaScript\n- [x] Light and dark themes and the 404 page built\n- [x] Developer self-check run and known gaps listed in the [dev log](https://github.com/sakshii-patiil/sakshii-patiil.github.io/blob/main/documentation/dev-logs/2026-12-24.md)\n\n## Notes\nFinished on 2026-12-24, before this issue was created. This closes the build only. QA has not verified it, and the missing fonts have their own issue.\n\n## Requirements\nR1 to R3, R6 to R12, R14 to R18 in [the plan](https://github.com/sakshii-patiil/sakshii-patiil.github.io/blob/main/documentation/pm-decisions/PLAN.md)",
+      "labels": [
+        "dev"
+      ],
+      "milestone": "Release 1",
+      "state": "done"
+    },
+    {
+      "title": "Add the self-hosted fonts",
+      "body": "## Goal\nShow the approved typefaces without calling a font service.\n\n## Acceptance criteria\n- [ ] Owner approves downloading the font files, or chooses the fallback fonts\n- [ ] If approved: the three font files and their licence are in `docs/assets/fonts/`\n- [ ] If not approved: the font rules and preload links are removed\n- [ ] No missing-file errors in the console\n- [ ] First load is still within 300KB\n- [ ] Width checks repeated with the final fonts\n- [ ] The social image is rendered again with the final fonts\n\n## Notes\nWaiting for the owner. The pages use fallback fonts until then.\n\n## Requirements\nR4, R6, R13, R14, R15 in [the plan](https://github.com/sakshii-patiil/sakshii-patiil.github.io/blob/main/documentation/pm-decisions/PLAN.md)",
+      "labels": [
+        "dev",
+        "owner",
+        "blocked"
+      ],
+      "milestone": "Release 1",
+      "state": "open"
+    },
+    {
+      "title": "Run the site checks in GitHub Actions",
+      "body": "## Goal\nCatch broken changes before they reach the live site.\n\n## Acceptance criteria\n- [ ] Runs on every pull request and every push to `main`\n- [ ] Covers links and required files, page overflow at 320, 375, 768 and 1440px, both themes, both case decisions, no-JavaScript, the 404 page, accessibility and size limits\n- [ ] Any failed check fails the run\n- [ ] A deliberately broken change on a test branch is shown to fail\n- [ ] Read-only permissions and no stored secrets\n\n## Requirements\nR6, R7, R9, R10, R12, R13, R16, R17, R21 in [the plan](https://github.com/sakshii-patiil/sakshii-patiil.github.io/blob/main/documentation/pm-decisions/PLAN.md)",
+      "labels": [
+        "dev"
+      ],
+      "milestone": "Release 1",
+      "state": "open"
+    },
+    {
+      "title": "Publish docs/ to GitHub Pages with GitHub Actions",
+      "body": "## Goal\nPublish only versions that pass the checks.\n\n## Acceptance criteria\n- [ ] Publishes `docs/` only, from `main` only\n- [ ] Does not run when a check fails\n- [ ] Stays off until the first go decision\n- [ ] Uses only the permissions that publishing needs\n\n## Requirements\nR18, R21 in [the plan](https://github.com/sakshii-patiil/sakshii-patiil.github.io/blob/main/documentation/pm-decisions/PLAN.md)",
+      "labels": [
+        "dev"
+      ],
+      "milestone": "Release 1",
+      "state": "open"
+    },
+    {
+      "title": "Build the scheduled daily update workflow",
+      "body": "## Goal\nWrite one dated project update every day.\n\n## Acceptance criteria\n- [ ] Scheduled for 9 PM America/New_York, in both winter and summer time\n- [ ] Writes `documentation/daily-updates/YYYY-MM-DD.md` using the New York date\n- [ ] Uses only real repository activity: work done, decisions, open bugs and next steps\n- [ ] Says so plainly when there was no work\n- [ ] A second run on the same day does not create a duplicate or erase written notes\n- [ ] Can be started by hand for testing\n\n## Notes\nGitHub may start scheduled runs late, so the entry must still get the right date.\n\n## Requirements\nR20 in [the plan](https://github.com/sakshii-patiil/sakshii-patiil.github.io/blob/main/documentation/pm-decisions/PLAN.md)",
+      "labels": [
+        "dev",
+        "pm"
+      ],
+      "milestone": "Release 1",
+      "state": "open"
+    },
+    {
+      "title": "Audit the site against the plan",
+      "body": "## Goal\nVerify every requirement with evidence.\n\n## Acceptance criteria\n- [ ] R1 to R18, R20 and R21 are each marked pass, fail or not tested, with evidence\n- [ ] Every fact and link is compared with the approved brief\n- [ ] Case data agrees across the preview, stages, code, SQL and report\n- [ ] Each bug has its own issue with severity, steps, expected and actual\n- [ ] The audit is saved in `documentation/qa-audits/`\n\n## Requirements\nR19, covering R1 to R18, R20 and R21 in [the plan](https://github.com/sakshii-patiil/sakshii-patiil.github.io/blob/main/documentation/pm-decisions/PLAN.md)",
+      "labels": [
+        "qa"
+      ],
+      "milestone": "Release 1",
+      "state": "open"
+    },
+    {
+      "title": "Run the checks the developer could not",
+      "body": "## Goal\nClose the test gaps listed in the dev log, or state them openly.\n\n## Acceptance criteria\n- [ ] Mobile Lighthouse: performance at least 90, accessibility and SEO at least 95\n- [ ] Screen reader pass through the case and both decisions\n- [ ] Check on a real phone\n- [ ] Browser zoom at 200%\n- [ ] Anything that cannot be run is marked not tested, with the reason\n\n## Requirements\nR6, R9, R10, R13 in [the plan](https://github.com/sakshii-patiil/sakshii-patiil.github.io/blob/main/documentation/pm-decisions/PLAN.md)",
+      "labels": [
+        "qa"
+      ],
+      "milestone": "Release 1",
+      "state": "open"
+    },
+    {
+      "title": "Fix and retest audit bugs",
+      "body": "## Goal\nReach the release gate.\n\n## Acceptance criteria\n- [ ] No S1 or S2 bug is open\n- [ ] Each fix is made at the cause and logged in the dev log\n- [ ] QA retests each fix and nearby areas, and records it in the audit\n- [ ] Every S3 or S4 left open has a reason\n\n## Requirements\nR19 and the release gate in [the plan](https://github.com/sakshii-patiil/sakshii-patiil.github.io/blob/main/documentation/pm-decisions/PLAN.md)",
+      "labels": [
+        "dev",
+        "qa"
+      ],
+      "milestone": "Release 1",
+      "state": "open"
+    },
+    {
+      "title": "Check privacy before the first public push",
+      "body": "## Goal\nMake sure nothing private becomes public.\n\n## Acceptance criteria\n- [ ] No phone, email, home address, employer system names or internal details in any file\n- [ ] No local computer paths in any file\n- [ ] Image metadata is clean\n- [ ] Commit author details show no private email address\n- [ ] The issue text and workflow files pass the same check\n\n## Notes\nThis must pass before the push. Removing something afterwards may not remove every copy. Record the result here once the issue exists.\n\n## Requirements\nR14 in [the plan](https://github.com/sakshii-patiil/sakshii-patiil.github.io/blob/main/documentation/pm-decisions/PLAN.md)",
+      "labels": [
+        "qa"
+      ],
+      "milestone": "Release 1",
+      "state": "open"
+    },
+    {
+      "title": "Make the go or no-go decision",
+      "body": "## Goal\nRelease only when the plan's gate is met.\n\n## Acceptance criteria\n- [ ] The audit is complete and the release gate is checked line by line\n- [ ] The decision is logged with its date and reason\n- [ ] Open S3 and S4 bugs and untested items are listed\n\n## Requirements\nRelease gate, R20 in [the plan](https://github.com/sakshii-patiil/sakshii-patiil.github.io/blob/main/documentation/pm-decisions/PLAN.md)",
+      "labels": [
+        "pm"
+      ],
+      "milestone": "Release 1",
+      "state": "open"
+    },
+    {
+      "title": "Publish the site",
+      "body": "## Goal\nMake the portfolio available at https://sakshii-patiil.github.io/\n\n## Acceptance criteria\n- [ ] A go decision is logged\n- [ ] GitHub Pages uses GitHub Actions as its source\n- [ ] The checks pass and the publish run succeeds\n- [ ] The home page opens over HTTPS\n\n## Requirements\nR18, R21 in [the plan](https://github.com/sakshii-patiil/sakshii-patiil.github.io/blob/main/documentation/pm-decisions/PLAN.md)",
+      "labels": [
+        "dev",
+        "owner"
+      ],
+      "milestone": "Release 1",
+      "state": "open"
+    },
+    {
+      "title": "Check the live site",
+      "body": "## Goal\nConfirm that what visitors see matches what was tested.\n\n## Acceptance criteria\n- [ ] Home page, styles, scripts, fonts and images load without console errors\n- [ ] LinkedIn, GitHub, film, audit and decision links open the right place\n- [ ] A missing address, including a nested one, shows the 404 page\n- [ ] The social image opens at its public address\n- [ ] Results are added to the audit\n\n## Requirements\nR3, R13, R15, R16, R19 in [the plan](https://github.com/sakshii-patiil/sakshii-patiil.github.io/blob/main/documentation/pm-decisions/PLAN.md)",
+      "labels": [
+        "qa"
+      ],
+      "milestone": "Release 1",
+      "state": "open"
+    },
+    {
+      "title": "Write the daily update for 2026-12-24",
+      "body": "## Goal\nRecord the first day before the workflow takes over.\n\n## Acceptance criteria\n- [ ] Written at the end of the day's work\n- [ ] Covers work done, decisions, open bugs and next steps\n- [ ] Matches the dev log, audit and decision log\n\n## Requirements\nR20 in [the plan](https://github.com/sakshii-patiil/sakshii-patiil.github.io/blob/main/documentation/pm-decisions/PLAN.md)",
+      "labels": [
+        "pm"
+      ],
+      "milestone": "Release 1",
+      "state": "open"
+    },
+    {
+      "title": "Confirm the first scheduled daily update",
+      "body": "## Goal\nProve that the schedule works without anyone starting it.\n\n## Acceptance criteria\n- [ ] The run was started by the schedule, not by hand\n- [ ] The entry has the right New York date and matches that day's activity\n- [ ] The entry contains no private details\n- [ ] Any problem is logged as a bug\n\n## Requirements\nR14, R20 in [the plan](https://github.com/sakshii-patiil/sakshii-patiil.github.io/blob/main/documentation/pm-decisions/PLAN.md)",
+      "labels": [
+        "pm",
+        "qa"
+      ],
+      "milestone": "After release",
+      "state": "open"
+    }
+  ],
+  "project": {
+    "title": "Portfolio website",
+    "owner": "sakshii-patiil",
+    "visibility": "private",
+    "short_description": "Work on the QA portfolio site, managed by the PM agent for the owner.",
+    "readme": "Tracks the work on https://sakshii-patiil.github.io/\n\nSakshi Patil is the owner. The PM agent keeps this board current, and UI, Dev and QA agents do the work.\n\n- Scope and release gate: [plan](https://github.com/sakshii-patiil/sakshii-patiil.github.io/blob/main/documentation/pm-decisions/PLAN.md)\n- Reasons: [decisions](https://github.com/sakshii-patiil/sakshii-patiil.github.io/blob/main/documentation/pm-decisions/DECISIONS.md)\n- Priorities: P0 is needed for a safe release, P1 is important, P2 can follow.",
+    "fields": [
+      {
+        "name": "Status",
+        "type": "single_select",
+        "options": [
+          {
+            "name": "To do",
+            "color": "GRAY",
+            "description": "Not started"
+          },
+          {
+            "name": "In progress",
+            "color": "BLUE",
+            "description": "Someone is working on it now"
+          },
+          {
+            "name": "Waiting for owner",
+            "color": "ORANGE",
+            "description": "Needs a decision or action from the owner"
+          },
+          {
+            "name": "In QA",
+            "color": "YELLOW",
+            "description": "Work is finished and QA is verifying it"
+          },
+          {
+            "name": "Done",
+            "color": "GREEN",
+            "description": "Acceptance criteria are met"
+          }
+        ]
+      },
+      {
+        "name": "Priority",
+        "type": "single_select",
+        "options": [
+          {
+            "name": "P0",
+            "color": "RED",
+            "description": "Needed for a safe release"
+          },
+          {
+            "name": "P1",
+            "color": "YELLOW",
+            "description": "Important"
+          },
+          {
+            "name": "P2",
+            "color": "GRAY",
+            "description": "Can follow"
+          }
+        ]
+      }
+    ],
+    "items": [
+      {
+        "issue": "Write the plan and decision log",
+        "status": "Done",
+        "priority": "P1"
+      },
+      {
+        "issue": "Design round 1",
+        "status": "Done",
+        "priority": "P1"
+      },
+      {
+        "issue": "Design round 2: the login case file",
+        "status": "Done",
+        "priority": "P1"
+      },
+      {
+        "issue": "Build the first version of the site",
+        "status": "Done",
+        "priority": "P1"
+      },
+      {
+        "issue": "Add the self-hosted fonts",
+        "status": "Waiting for owner",
+        "priority": "P1"
+      },
+      {
+        "issue": "Run the site checks in GitHub Actions",
+        "status": "In progress",
+        "priority": "P1"
+      },
+      {
+        "issue": "Publish docs/ to GitHub Pages with GitHub Actions",
+        "status": "In progress",
+        "priority": "P1"
+      },
+      {
+        "issue": "Build the scheduled daily update workflow",
+        "status": "In progress",
+        "priority": "P2"
+      },
+      {
+        "issue": "Audit the site against the plan",
+        "status": "In progress",
+        "priority": "P0"
+      },
+      {
+        "issue": "Run the checks the developer could not",
+        "status": "To do",
+        "priority": "P1"
+      },
+      {
+        "issue": "Fix and retest audit bugs",
+        "status": "To do",
+        "priority": "P0"
+      },
+      {
+        "issue": "Check privacy before the first public push",
+        "status": "To do",
+        "priority": "P0"
+      },
+      {
+        "issue": "Make the go or no-go decision",
+        "status": "To do",
+        "priority": "P0"
+      },
+      {
+        "issue": "Publish the site",
+        "status": "To do",
+        "priority": "P0"
+      },
+      {
+        "issue": "Check the live site",
+        "status": "To do",
+        "priority": "P0"
+      },
+      {
+        "issue": "Write the daily update for 2026-12-24",
+        "status": "To do",
+        "priority": "P1"
+      },
+      {
+        "issue": "Confirm the first scheduled daily update",
+        "status": "To do",
+        "priority": "P2"
+      }
+    ]
+  }
+}

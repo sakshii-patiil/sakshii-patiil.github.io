@@ -1,0 +1,106 @@
+# Checks the site, publishes docs/ to GitHub Pages, then checks the live site.
+# Pull requests are checked but never published. Publishing is skipped until the PM records
+# a go in documentation/pm-decisions/release.json (decision D26). Pages must be set to
+# "GitHub Actions" under Settings > Pages > Source.
+name: Check and publish
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: publish-${{ github.ref }}
+  # A new push to a pull request replaces the running check. A deployment is never interrupted.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    outputs:
+      go: ${{ steps.release.outputs.go }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - name: Test the scripts
+        run: python -m unittest discover -s scripts/tests
+
+      - name: Install the test tools
+        run: |
+          python -m pip install pytest==9.0.3 pytest-xdist==3.8.0 playwright==1.58.0
+          python -m playwright install --with-deps chromium firefox webkit
+
+      # The suite serves docs/ itself. See tests/README.md.
+      - name: Test the site
+        shell: bash # stops on a failure anywhere in the pipe
+        run: |
+          mkdir -p test-report
+          python -m pytest tests -n 3 --dist loadgroup --junitxml=test-report/results.xml 2>&1 | tee test-report/output.txt
+
+      - name: Keep the test report
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-report
+          path: test-report/
+          if-no-files-found: ignore # an earlier step failed
+          retention-days: 14
+
+      - name: Look for the PM's go
+        id: release
+        shell: bash
+        run: python scripts/release_go.py | tee -a "$GITHUB_OUTPUT"
+
+      - name: Pack the site
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && steps.release.outputs.go == 'true'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: docs/
+
+  deploy:
+    name: Deploy
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.check.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write # proves to Pages which workflow is deploying
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  smoke:
+    name: Check the live site
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Compare the live site with docs/
+        env:
+          PAGE_URL: ${{ needs.deploy.outputs.page_url }}
+        run: python3 scripts/smoke_check.py "$PAGE_URL"

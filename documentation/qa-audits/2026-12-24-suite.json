@@ -1,0 +1,26 @@
+[
+  {
+    "browser": "chromium",
+    "passed": 36,
+    "failed": 0,
+    "skipped": 0
+  },
+  {
+    "browser": "firefox",
+    "passed": 33,
+    "failed": 0,
+    "skipped": 3
+  },
+  {
+    "browser": "webkit",
+    "passed": 33,
+    "failed": 0,
+    "skipped": 3
+  },
+  {
+    "browser": "no browser needed",
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0
+  }
+]

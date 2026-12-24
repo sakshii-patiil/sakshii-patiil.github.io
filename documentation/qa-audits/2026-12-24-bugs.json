@@ -1,0 +1,203 @@
+[
+  {
+    "id": "BUG-01",
+    "title": "The sample-case label is out of view for most of the case",
+    "severity": "S2",
+    "requirement": "R1",
+    "steps": [
+      "Open the home page at 1440x900 or 375x812",
+      "Choose Open the case file, then Next",
+      "Look for the sample-case label at each stage",
+      "Also open the home page at 375x812 and look at the first screen without scrolling"
+    ],
+    "expected": "The plan says the label is always visible in the case. A reader of any stage, or of the first screen on a phone, can see that the case is made up.",
+    "actual": "The label is in view only at stage 1. At stages 2 to 9 it is above the visible area, at both sizes and in all three browsers. On the phone first screen, the critical ticket and Release on hold are visible at 571px, but the label starts at 1187px. A screenshot of either looks like a real incident.",
+    "status": "Closed",
+    "retest": "2026-12-24: Verified. The label or the words Sample case are in view at the top, middle and end of all nine stages, at five sizes in three browsers. On a 375x812 phone the hero tag is on the first screen."
+  },
+  {
+    "id": "BUG-02",
+    "title": "Keyboard focus moves off screen or under the header on short windows",
+    "severity": "S2",
+    "requirement": "R9",
+    "steps": [
+      "Open the home page at 1366x625, about what a browser leaves on a 1366x768 laptop",
+      "In Chromium or Firefox, press Tab from the last case button to the QA audits and decision log links",
+      "In Firefox, press Shift+Tab back up through the case stage list"
+    ],
+    "expected": "The focused item is always visible and never covered by the header.",
+    "actual": "Chromium: both links are focused below the visible area (top edge 647px in a 625px window). Firefox: the QA audits link is also hidden, and 3 Test plan sits under the 64px header. In Firefox at 1366x768, 1 Story and ticket is also under the header. Cause: the stage list and the In my work column are sticky and nearly as tall as the window, so scrolling to a focused item does not reveal it.",
+    "status": "Closed",
+    "retest": "2026-12-24: Verified. No focused item was fully hidden at eight window sizes, both Tab directions, stages 1, 2, 3, 6 and 8, in Chromium and Firefox. WebKit was checked for buttons and form controls. What remains in Firefox is BUG-13."
+  },
+  {
+    "id": "BUG-03",
+    "title": "Stage 2 shows the answer before the visitor chooses",
+    "severity": "S3",
+    "requirement": "R12",
+    "steps": [
+      "Open the case at stage 2",
+      "Do not choose anything",
+      "Read below the question Which missing answer is the biggest risk?"
+    ],
+    "expected": "With scripts on, the outcome appears only after an answer is checked or shown. Without scripts it stays visible.",
+    "actual": "Added to DEMO-101 before testing is already visible, with criterion 5: The login API refuses a locked account. That names the answer. The line above the question, none says where the lock lives, also points to it. DESIGN.md asks for the outcome to be always visible, so the design needs the same change. Stage 8 does not have this problem inside the stage.",
+    "status": "Closed",
+    "retest": "2026-12-24: Verified in three browsers. The outcome is hidden on load, after an empty check, on a new choice and after Start over. It appears after Check or Show the answer. The hint above the question is gone."
+  },
+  {
+    "id": "BUG-04",
+    "title": "Lock and reset checks cannot prove a lock on build 41 at the level shown",
+    "severity": "S3",
+    "requirement": "R1, R12",
+    "steps": [
+      "Read the Dan row in stage 6: on build 41 the login API answers 401 for a locked account",
+      "Read the table in stage 9: 5th failure locks the account, and password reset unlocks it, both REST Assured, both Pass on build 41"
+    ],
+    "expected": "Each check is listed at a level that can observe its result on that build.",
+    "actual": "On build 41 the login API never reads the lock, so its replies cannot show that the 5th failure locked the account or that a reset unlocked it. The reset check would pass even if reset did nothing. The table needs the evidence used, such as SQL on is_locked or the lock-status call. An experienced reader may notice.",
+    "status": "Closed",
+    "retest": "2026-12-24: Verified by reading. The lock on build 41 is confirmed through the lock-status call, and the 5th failure and the reset are checked in is_locked with SQL. The plan has the same text."
+  },
+  {
+    "id": "BUG-05",
+    "title": "Two agreed checks are never run, yet the release call is go",
+    "severity": "S3",
+    "requirement": "R12",
+    "steps": [
+      "Read stage 2: A successful sign-in resets the count is added to the story",
+      "Read stage 3: the 6th attempt is in the plan, and the AI idea Try 4, 5 and 6 failed attempts is kept",
+      "Look for both in stages 6 and 9"
+    ],
+    "expected": "Every agreed rule and kept idea has a result, or is listed as not tested.",
+    "actual": "Neither the count reset nor the 6th attempt appears in any result or in the open items. The case about what a story leaves out has its own gap.",
+    "status": "Closed",
+    "retest": "2026-12-24: Verified by reading. Stage 9 has a row for the count reset, and names the 6th attempt in the wrong-password row."
+  },
+  {
+    "id": "BUG-06",
+    "title": "WebKit: the focus outline disappears when arrow keys change the answer",
+    "severity": "S3",
+    "requirement": "R9",
+    "steps": [
+      "In WebKit, open stage 2",
+      "Tab to the first answer: the outline shows",
+      "Press Space, then Down Arrow"
+    ],
+    "expected": "The focused answer keeps a visible 3px outline.",
+    "actual": "The next answer is selected, but its outline style is none, because :focus-visible does not match. The filled radio still shows the position, which is why this is S3. Seen in Playwright WebKit on Windows, not confirmed in Safari.",
+    "status": "Closed",
+    "retest": "2026-12-24: Verified in three browsers. The outline stays 3px solid after an arrow key."
+  },
+  {
+    "id": "BUG-07",
+    "title": "Seven text links are less than 24px high",
+    "severity": "S3",
+    "requirement": "R9",
+    "steps": [
+      "Open the home page at 1440px",
+      "Measure Read the full report, QA audits, decision log and the four repository links"
+    ],
+    "expected": "Targets are at least 24x24px, as R9 says.",
+    "actual": "Heights are 21 to 23px with the final fonts. WCAG 2.5.8 may allow them through its inline and spacing exceptions, but the plan's rule has none.",
+    "status": "Closed",
+    "retest": "2026-12-24: Verified. No link, button or radio is under 24px at 375 or 1440px, in any stage, in three browsers."
+  },
+  {
+    "id": "BUG-08",
+    "title": "WebKit: unselected radio buttons are hard to see",
+    "severity": "S3",
+    "requirement": "R8",
+    "steps": [
+      "In WebKit, open stage 2 in the light and then the dark theme",
+      "Measure the ring of an unselected radio against the page"
+    ],
+    "expected": "Control boundaries have at least 3:1 contrast.",
+    "actual": "1.59:1 in light and 1.85:1 in dark. Chromium measures 3.84 and 4.27, Firefox 3.0 and 5.17. WCAG exempts controls drawn by the browser, but R8 does not.",
+    "status": "Closed",
+    "retest": "2026-12-24: Verified by pixel measurement. An unselected ring is 4.64:1 in light and 5.22:1 in dark, the same in three browsers."
+  },
+  {
+    "id": "BUG-09",
+    "title": "Publishing does not wait for the first go",
+    "severity": "S3",
+    "requirement": "R21",
+    "steps": [
+      "Read the deploy job in .github/workflows/publish.yml"
+    ],
+    "expected": "The site is published only after the PM records the first go.",
+    "actual": "Any push to main deploys once the checks pass. Only the unset Pages source, or a failing test, stops it today. Nothing in the workflow checks for a go, for example a required reviewer on the github-pages environment. Found by reading; the workflow has not run.",
+    "status": "Closed",
+    "retest": "2026-12-24: Verified by simulation of the script. Missing file, go false, malformed JSON and a missing date all give go=false without failing the run. A valid file with a decision number gives go=true. Both the pack step and the deploy job need go=true. Not yet run on GitHub."
+  },
+  {
+    "id": "BUG-10",
+    "title": "The daily update leaves out decisions, open bugs and next steps",
+    "severity": "S3",
+    "requirement": "R20",
+    "steps": [
+      "Run scripts/daily_update.py against a test API that has one open issue from an earlier day",
+      "Read the entry"
+    ],
+    "expected": "Each entry covers work done, decisions, open bugs and next steps, as the R20 table says.",
+    "actual": "The entry has commits, issues opened or closed that day, workflow results and site status. The open issue is not mentioned, and there is no section for decisions or next steps.",
+    "status": "Closed",
+    "retest": "2026-12-24: Verified against a test API. The entry lists work done, decisions, the older open bug with its severity, and next steps. A commit pushed late was listed once, with its date. A day without work says so."
+  },
+  {
+    "id": "BUG-11",
+    "title": "Printing the page leaves out eight of the nine case stages",
+    "severity": "S4",
+    "requirement": "Not in the plan",
+    "steps": [
+      "Open the home page with scripts on",
+      "Print, or save as PDF"
+    ],
+    "expected": "The printed page contains the whole case, as it does without scripts.",
+    "actual": "Only the open stage is printed, with the controls. There are no print styles.",
+    "status": "Closed",
+    "retest": "2026-12-24: Verified. Print shows nine stages, six results and the outcome, no controls, and light colours from both themes, in three browsers. A PDF from Chromium was checked by eye."
+  },
+  {
+    "id": "BUG-12",
+    "title": "DESIGN.md says the font files do not exist",
+    "severity": "S4",
+    "requirement": "R20",
+    "steps": [
+      "Read the Mockups section of documentation/ux-designs/DESIGN.md"
+    ],
+    "expected": "The document matches the files.",
+    "actual": "It says docs/assets/fonts/ does not exist yet. The files were added on 2026-12-24 at 15:00.",
+    "status": "Closed",
+    "retest": "2026-12-24: Verified by reading. DESIGN.md now describes the fonts, sticky label, radios and print rules as built."
+  },
+  {
+    "id": "BUG-13",
+    "title": "Firefox: a focused item can be partly covered",
+    "severity": "S3",
+    "requirement": "R9",
+    "steps": [
+      "In Firefox, open the home page at 1366x625 or 1366x768",
+      "Press Shift+Tab from the footer up through the case",
+      "At stage 6, note the code block. At stages 1 and 8, note the stage list"
+    ],
+    "expected": "R9: visible focus that the header does not cover.",
+    "actual": "Part of the focused item can sit under the header or the sample label, or past the bottom edge. The least visible case was the stage 6 code block, 11% visible at 1280x600 and 20% at 375x812. A stage list button was 51% visible at 1366x768. Nothing was fully hidden, so WCAG 2.2 AA 2.4.11 is met, and one arrow key press brings the item back. That is why this is S3. Chromium and WebKit do not do this.",
+    "status": "Open",
+    "retest": ""
+  },
+  {
+    "id": "BUG-14",
+    "title": "The two dev agent files disagree about commits",
+    "severity": "S4",
+    "requirement": "Not in the plan (D29)",
+    "steps": [
+      "Read .github/agents/dev.agent.md",
+      "Read .claude/agents/dev.md, which it says to follow"
+    ],
+    "expected": "One clear instruction.",
+    "actual": "The first says to work in a pull request. The second says not to commit or push. An agent cannot do both.",
+    "status": "Open",
+    "retest": ""
+  }
+]

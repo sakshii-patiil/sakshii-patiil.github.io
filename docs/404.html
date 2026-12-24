@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page not found, Sakshi Patil</title>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#15152e" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+
+  <!-- GitHub Pages shows this page at any missing address, however deep. So paths are
+       root-absolute and the styles are inline: a small copy of css/site.css. -->
+  <script>
+    // Use the theme chosen on the home page, if there is one and storage is allowed.
+    try {
+      const theme = localStorage.getItem("theme");
+      if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <style>
+    @font-face {
+      font-family: "Red Hat Display";
+      font-weight: 900;
+      font-display: swap;
+      src: url("/assets/fonts/red-hat-display-900.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Red Hat Text";
+      font-weight: 400 700;
+      font-display: swap;
+      src: url("/assets/fonts/red-hat-text-var.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Display fallback";
+      font-weight: 900;
+      src: local("Arial Black"), local("Arial-Black");
+      size-adjust: 86%;
+    }
+
+    :root {
+      color-scheme: light;
+      --bg: #fff;
+      --text: #15152e;
+      --rule: #15152e;
+      --line: #6f7296;
+      --act: #2f4bff;
+      --act-text: #fff;
+      --act-hover: #1f35c9;
+      --focus: #2f4bff;
+      --display: "Red Hat Display", "Display fallback", "Arial Black", Arial, sans-serif;
+      --body: "Red Hat Text", system-ui, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #15152e;
+        --text: #f4f5ff;
+        --rule: #c9d1ff;
+        --line: #8388b5;
+        --act: #aeb9ff;
+        --act-text: #15152e;
+        --act-hover: #d3d9ff;
+        --focus: #ffcf24;
+      }
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #15152e;
+      --text: #f4f5ff;
+      --rule: #c9d1ff;
+      --line: #8388b5;
+      --act: #aeb9ff;
+      --act-text: #15152e;
+      --act-hover: #d3d9ff;
+      --focus: #ffcf24;
+    }
+
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font: 500 1.0625rem/1.65 var(--body);
+    }
+    main {
+      display: grid;
+      align-content: center;
+      width: min(100% - 40px, 1200px);
+      min-height: 100vh;
+      min-height: 100svh;
+      margin-inline: auto;
+      padding-block: 40px;
+    }
+    h1, b {
+      font-family: var(--display);
+      font-weight: 900;
+    }
+    h1 {
+      margin-left: -.04em;
+      font-size: clamp(3.25rem, 10vw, 8rem);
+      line-height: .95;
+      letter-spacing: .015em;
+      text-wrap: balance;
+    }
+    .columns {
+      display: grid;
+      gap: 28px 64px;
+      margin-top: 20px;
+    }
+    .lead {
+      max-width: 34em;
+      font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem);
+      line-height: 1.5;
+      text-wrap: balance;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      margin-top: 24px;
+      padding: 0 24px;
+      border: 2px solid var(--act);
+      border-radius: 4px;
+      background: var(--act);
+      color: var(--act-text);
+      font: 700 1.0625rem/1.2 var(--body);
+      text-decoration: none;
+    }
+    .button:hover { background: var(--act-hover); }
+    .button:active { transform: translateY(1px); }
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    /* Two lanes meet one line, as in the case file on the home page */
+    .lanes {
+      padding: 20px;
+      border: 3px solid var(--rule);
+    }
+    .lane {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      padding-block: 6px;
+    }
+    .lane-name {
+      grid-column: 1 / -1;
+      margin-left: 58px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+    .lane-track { position: relative; }
+    .lane-track::before,
+    .lane-track::after {
+      content: "";
+      position: absolute;
+    }
+    .lane-track::before {
+      top: calc(50% - 4px);
+      left: 0;
+      right: 0;
+      height: 8px;
+      background: var(--line);
+    }
+    .lane-track::after {
+      top: -6px;
+      bottom: -6px;
+      right: -8px;
+      width: 8px;
+      background: var(--rule);
+    }
+    .breaks-through .lane-track::before {
+      top: calc(50% - 12px);
+      right: -14px;
+      z-index: 1;
+      height: 24px;
+      background: #ff6a57;
+    }
+    .breaks-through .lane-track::after {
+      background:
+        linear-gradient(var(--rule), var(--rule)) top / 100% calc(50% - 20px) no-repeat,
+        linear-gradient(var(--rule), var(--rule)) bottom / 100% calc(50% - 20px) no-repeat;
+    }
+    svg {
+      position: absolute;
+      top: calc(50% - 46px);
+      left: 4px;
+      width: 32px;
+    }
+    .lane-result {
+      margin-left: 14px;
+      padding: 10px 14px;
+      background: #2f4bff;
+      color: #fff;
+      font-size: .9375rem;
+      line-height: 1.4;
+    }
+    .breaks-through .lane-result {
+      background: #ff6a57;
+      color: #15152e;
+    }
+    b {
+      display: block;
+      font-size: 1.375rem;
+      line-height: 1.2;
+      letter-spacing: .02em;
+    }
+
+    @media (min-width: 768px) {
+      main { width: min(100% - 80px, 1200px); }
+      .lanes { padding-inline: 24px; }
+      .lane { grid-template-columns: 112px 96px minmax(0, 1fr); }
+      .lane-name {
+        grid-column: 1;
+        align-self: center;
+        margin: 0;
+        font-size: 1.125rem;
+      }
+      svg {
+        top: calc(50% - 58px);
+        left: 22px;
+        width: 42px;
+      }
+    }
+    @media (min-width: 1024px) {
+      .columns {
+        grid-template-columns: 5fr 7fr;
+        align-items: start;
+        margin-top: 32px;
+      }
+      .lead {
+        font-size: 1.5rem;
+        line-height: 1.45;
+      }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .breaks-through .lane-track::before {
+        transform-origin: left;
+        animation: break-through 600ms 300ms cubic-bezier(.2, .8, .2, 1) backwards;
+      }
+    }
+    @keyframes break-through { from { transform: scaleX(0); } }
+    @media (forced-colors: active) {
+      .lane-result { border: 1px solid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Page not found</h1>
+  <div class="columns">
+    <div>
+      <p class="lead">The link and the site disagree. The address may be wrong, or the page may have moved.</p>
+      <a class="button" href="/">Go to the home page</a>
+    </div>
+    <div class="lanes">
+      <div class="lane">
+        <p class="lane-name">Link</p>
+        <div class="lane-track" aria-hidden="true"></div>
+        <p class="lane-result"><b>Page is here</b> What the address says</p>
+      </div>
+      <div class="lane breaks-through">
+        <p class="lane-name">Site</p>
+        <div class="lane-track" aria-hidden="true">
+          <svg viewBox="0 0 48 48" focusable="false">
+            <path fill="none" stroke="currentColor" stroke-width="3.5" d="M14 19 6 14V7M13 27H4M14 34 7 40V46M34 19 42 14V7M35 27H44M34 34 41 40V46M20 8 16 2M28 8 32 2"/>
+            <path fill="currentColor" d="M18 7H30L34 16H14Z"/>
+            <path fill="#ff6a57" d="M12 18H22.5V45L13 36ZM25.5 18H36L35 36 25.5 45Z"/>
+          </svg>
+        </div>
+        <p class="lane-result"><b>404</b> No page at this address</p>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>
