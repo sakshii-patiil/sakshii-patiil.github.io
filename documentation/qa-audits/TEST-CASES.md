@@ -1,6 +1,6 @@
 # Test cases
 
-47 cases for the portfolio site: 34 covered by automated tests, some with an extra manual step, and 13 manual. Results are from the retest on 2026-12-24, in Chromium, Firefox and WebKit unless a case says otherwise. Evidence and bug details are in [the audit](2026-12-24-audit.md). Steps for the phone and screen reader cases, TC-26 and TC-32, are in [the manual check script](manual-check-script.md). How to run the automated tests is in [tests/README.md](../../tests/README.md).
+47 cases for the portfolio site: 34 covered by automated tests, some with an extra manual step, and 13 manual. Results are from the retest and the live site check on 2026-12-24, in Chromium, Firefox and WebKit unless a case says otherwise. Evidence and bug details are in [the audit](2026-12-24-audit.md). Steps for the phone and screen reader cases, TC-26 and TC-32, are in [the manual check script](manual-check-script.md). How to run the automated tests is in [tests/README.md](../../tests/README.md).
 
 Requirement numbers refer to [the plan](../pm-decisions/PLAN.md). Unless a case says otherwise, start from a fresh browser profile with the home page open.
 
@@ -14,7 +14,7 @@ Requirement numbers refer to [the plan](../pm-decisions/PLAN.md). Unless a case 
 | TC-04 | The sample label stays in view | R1 | High | Pass |
 | TC-05 | All sections and entries are present | R2 | High | Pass |
 | TC-06 | Outbound links are the approved ones | R3 | High | Pass |
-| TC-07 | Links open the right place | R3 | High | Partly run: GitHub profile, four repositories and film answer 200; LinkedIn blocks automated requests; documentation links wait for the first push |
+| TC-07 | Links open the right place | R3 | High | Partly run: GitHub profile, four repositories, both documentation links and film answer 200; LinkedIn not verified, it blocks automated requests |
 | TC-08 | No private details in the repository | R14 | High | Pass |
 | TC-09 | Images hold no text metadata | R14 | High | Pass |
 | TC-10 | Search and social metadata | R15 | Medium | Pass |
@@ -354,12 +354,12 @@ Requirement numbers refer to [the plan](../pm-decisions/PLAN.md). Unless a case 
 | Id | Title | Requirement | Priority | Last result |
 |---|---|---|---|---|
 | TC-41 | Workflow permissions and untrusted text | R21, R14 | High | Pass |
-| TC-42 | Publishing waits for checks and the first go | R21 | High | Pass in simulation |
+| TC-42 | Publishing waits for checks and the first go | R21 | High | Pass, in simulation and on GitHub |
 | TC-43 | Daily update on a day without work | R20 | High | Pass |
 | TC-44 | Daily update keeps notes and neutralises titles | R20, R14 | High | Pass |
 | TC-45 | Daily update content | R20 | Medium | Pass |
-| TC-46 | Documents match the site and link correctly | R20 | Medium | Fail: BUG-14 |
-| TC-47 | Workflows on GitHub | R21 | High | Not run, no code pushed yet |
+| TC-46 | Documents match the site and link correctly | R20 | Medium | Pass |
+| TC-47 | Workflows on GitHub | R21 | High | Partly run: [51663861301](https://github.com/sakshii-patiil/sakshii-patiil.github.io/actions/runs/51663861301) failed on tool setup; [51664090473](https://github.com/sakshii-patiil/sakshii-patiil.github.io/actions/runs/51664090473) passed with publishing held; [51664489938](https://github.com/sakshii-patiil/sakshii-patiil.github.io/actions/runs/51664489938) failed on purpose for one wrong number; [51664591626](https://github.com/sakshii-patiil/sakshii-patiil.github.io/actions/runs/51664591626) published. Daily update passed when started by hand; its schedule is not yet seen |
 
 **TC-41. Workflow permissions and untrusted text**
 

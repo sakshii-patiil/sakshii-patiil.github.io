@@ -197,7 +197,7 @@
     ],
     "expected": "One clear instruction.",
     "actual": "The first says to work in a pull request. The second says not to commit or push. An agent cannot do both.",
-    "status": "Open",
-    "retest": ""
+    "status": "Closed",
+    "retest": "2026-12-24: Verified by reading. All four files in .github/agents/ now say that their pull request rule replaces any \"do not commit\" rule in the role file."
   }
 ]
