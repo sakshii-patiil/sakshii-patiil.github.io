@@ -5,7 +5,8 @@
     "where": "Whole page compared with the home page",
     "problem": "The mock uses square panels and yellow buttons. The approved home page uses rounded cards and blue buttons.",
     "fix": "Follow each design on its own page. The header, footer, fonts, dark theme and button shape are shared, so they still belong together. The other choice is rounded cards and blue buttons here too.",
-    "status": "owner decision"
+    "status": "accepted by owner",
+    "note": "Approved with the built version (D35)."
   },
   {
     "id": "GAP-U02",

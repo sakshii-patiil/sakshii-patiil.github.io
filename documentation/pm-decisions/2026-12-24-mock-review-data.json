@@ -85,6 +85,7 @@
     "where": "End of the page",
     "problem": "The mock ends at stage 8. The plan adds a real testing toolkit and a short closing, 'Want this on your team?', with a LinkedIn button.",
     "fix": "PM recommends keeping both. The owner confirms or removes them when reviewing the built page.",
-    "status": "owner decision"
+    "status": "accepted by owner",
+    "note": "Approved with the built version (D35)."
   }
 ]

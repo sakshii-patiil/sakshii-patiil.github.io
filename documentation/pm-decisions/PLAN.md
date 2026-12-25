@@ -1,6 +1,6 @@
 # Plan: Sakshi Patil portfolio
 
-Version 4, 2026-12-24, after the owner chose their own Figma design for the home page (D32) a new mock for the second page (D33) and real work as its story (D34). It describes the redesign. The live site stays as version 3 until the owner approves the built redesign. All facts come from `team/BRIEF.md`. If this plan and the brief disagree on a fact, the brief wins.
+Version 4, 2026-12-24, after the owner chose their own Figma design for the home page (D32) a new mock for the second page (D33) and real work as its story (D34). It describes the redesign. The owner approved the built redesign, and D35 releases it. All facts come from `team/BRIEF.md`. If this plan and the brief disagree on a fact, the brief wins.
 
 ## Goal and audience
 A recruiter with no QA background should know the role, experience and strongest results within 10 seconds, in plain words. A QA lead should find real technical depth in the expanders and on the "See me work" page. LinkedIn is one click from the first screen; LinkedIn and GitHub are both in Contact.

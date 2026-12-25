@@ -235,7 +235,7 @@ Decisions made while writing [the plan](PLAN.md). Requirements set by the owner 
 
 ## D34. Real work replaces the made-up case
 - **Date:** 2026-12-24
-- **Status:** Being built. The owner sees the built version before anything goes live.
+- **Status:** Approved by the owner on the built version (D35).
 - **Decision:** The owner asked for real work with actual results on this page and chose the EdPlus example from D31. The page is now "See me work" (`see-me-work.html`). In the mock's design, it shows the problem, what I did and the result in the owner's chosen words, then five parts of the work. The made-up login case is taken off the site.
 - **Menu:** The tab has no highlight, as the owner asked. "Work" becomes "Results", and the hero button becomes "See my results", so that the names do not clash.
 - **Home page:** One short EdPlus feature links to the page. The full story, the EdPlus technical details and the code list appear only there.
@@ -245,3 +245,11 @@ Decisions made while writing [the plan](PLAN.md). Requirements set by the owner 
 - **Facts:** Only what the owner's resume states. The page says the five parts are not a timeline, because the resume gives no order.
 - **Reason:** Real work with results is stronger evidence for someone hiring.
 - **Rejected:** Keeping the made-up case beside real work, which could blur which is which; State Street as the main story, which needs more finance background.
+
+## D35. Go for the redesign
+- **Date:** 2026-12-24
+- **Decision:** Go. The new home page and "See me work" page replace the first version of the site.
+- **Reason:** The owner reviewed the built site and approved replacing the live one. The release gate is met: no known bug is open, and QA recommends the release. The last full run on Windows had 378 passed, 0 failed and 16 skipped by design ([audit](../qa-audits/2026-12-24-redesign-audit.md)).
+- **Owner choices:** The built version was approved with each page keeping its own look (GAP-U01), and with the toolkit and closing kept (GAP-D10).
+- **Not tested:** a real phone, Safari, a screen reader, Lighthouse and the LinkedIn page itself.
+- **After publishing:** QA's checks run again on GitHub, and the live files are compared with `docs/`. An S1 or S2 found there sets `go` to false until it is fixed.
