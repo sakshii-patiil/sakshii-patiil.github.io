@@ -6,7 +6,7 @@ A screen reader speaks the page aloud for people who cannot see it. You are chec
 
 ## Before you start
 
-- Best after the site is live, at https://sakshii-patiil.github.io/
+- This is for the redesign, so do it after the redesign is live, at https://sakshii-patiil.github.io/
 - To check on your computer before that, open a terminal in the project folder and run `python -m http.server 8000 --bind 127.0.0.1 --directory docs`. Then open http://localhost:8000/. Press Ctrl+C in the terminal when you finish.
 - For part 2, install NVDA, a free screen reader, from https://www.nvaccess.org/. Installing it is not part of the 10 minutes.
 
@@ -18,14 +18,15 @@ This part needs the live site. Use your phone's normal browser.
 
 | Step | Do this | You should see |
 |---|---|---|
-| 1 | Open the site | Your name, your role, and the LinkedIn and GitHub buttons. Nothing is cut off |
-| 2 | Look at the yellow box, without scrolling if it fits | The words "Sample case" beside "Critical" |
-| 3 | Tap Menu, then Case file | The menu closes and the case opens |
-| 4 | Tap Next once | Stage 2. "Sample case." stays at the top as you scroll |
-| 5 | Tap an answer, then Check my answer | A result under your answer, and a box starting "Added to DEMO-101" |
-| 6 | Tap All stages, then API checks. Swipe the code block sideways | Only the code moves, not the whole page |
-| 7 | Tap the half-filled circle at the top | Colours switch between light and dark, and all text is readable |
+| 1 | Open the site | Your name, "I test software before people rely on it.", and two buttons. Nothing is cut off |
+| 2 | Open the menu at the top, then tap See me work | The menu item looks like the others. The page "What you get when you hire me" opens |
+| 3 | Tap See how I did it | The story opens. The yellow "Real work" bar stays at the top as you scroll |
+| 4 | Scroll to How I did it and tap Next | Part 2, with its title in view |
+| 5 | Tap the "Part 2 of 5" bar, then Find the cause | The list closes and part 5 opens |
+| 6 | Tap Technical details | More text opens below it |
+| 7 | Tap the moon at the top | Colours switch between light and dark, and all text is readable |
 | 8 | Turn the phone sideways | Nothing overlaps or is cut off |
+| 9 | At the end of the page, tap Back to home | The top of the home page opens |
 
 ## Part 2: NVDA on Windows, 6 minutes
 
@@ -35,16 +36,15 @@ Open the site in Chrome or Firefox first. Then start NVDA with Ctrl+Alt+N, and c
 
 | Step | Do this | You should hear |
 |---|---|---|
-| 1 | Press Ctrl+Home, then H | "Sakshi Patil" and "heading level 1" |
-| 2 | Press H several more times | Section names in a sensible order: Results, Experience, State Street |
-| 3 | Keep pressing H to "1. User story and Jira ticket". Then press B until you hear "Next: What the story misses", and press Enter | "2. What the story does not say" |
-| 4 | Press Tab | The question "Which missing answer is the biggest risk?", then the first answer and "radio button" |
-| 5 | Press Space, then Tab to "Check my answer", then Enter | The result for your answer, without moving anywhere |
-| 6 | Press Shift+B until you hear "Test data", then press Enter | "4. Test data" |
-| 7 | Press T to reach the table. Hold Ctrl+Alt and press the right and down arrows | "Four accounts, one job each", then each value with its column name, such as "Account" |
-| 8 | Press Shift+B until you hear "Start over", then press Enter | "1. User story and Jira ticket" |
+| 1 | Press Ctrl+Home, then H | "I test software before people rely on it." and "heading level 1" |
+| 2 | Press H several more times | Section names in a sensible order: the EdPlus story, Experience, State Street |
+| 3 | Press Insert+F7, choose See me work in the list of links, and press Enter | The new page title, starting "See me work" |
+| 4 | Press H until you hear "Part 1: Cover the student steps" | The title, then "heading level 3" |
+| 5 | Press K until you hear "Next", then press Enter | "Part 2: Test in three browser engines" |
+| 6 | Press Tab to "Technical details", then press Enter | "Expanded" |
+| 7 | Press Shift+H until you hear "How I did it". Then press K through the list | Five part names. The open part is announced as the current step |
 
-If letters such as H or B do nothing, press Esc once and try again.
+If letters such as H or K do nothing, press Esc once and try again.
 
 Close NVDA with Insert+Q, then Enter.
 

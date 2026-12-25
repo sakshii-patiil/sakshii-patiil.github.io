@@ -1,0 +1,59 @@
+[
+  {
+    "id": "BUG-13",
+    "title": "Firefox: a focused item can be partly covered",
+    "severity": "S3",
+    "requirement": "R9",
+    "steps": [
+      "In Firefox, open the home page at 1366x625 or 1366x768",
+      "Press Shift+Tab from the footer up through the case",
+      "At stage 6, note the code block. At stages 1 and 8, note the stage list"
+    ],
+    "expected": "R9: visible focus that the header does not cover.",
+    "actual": "Part of the focused item can sit under the header or the sample label, or past the bottom edge. The least visible case was the stage 6 code block, 11% visible at 1280x600 and 20% at 375x812. A stage list button was 51% visible at 1366x768. Nothing was fully hidden, so WCAG 2.2 AA 2.4.11 is met, and one arrow key press brings the item back. That is why this is S3. Chromium and WebKit do not do this.",
+    "status": "Closed",
+    "retest": "2026-12-24: Verified in the redesign. In Firefox every focused item is fully in view, forwards and backwards, on both pages at 1366x625 and 375x812. The live site has the bug until the redesign is published."
+  },
+  {
+    "id": "BUG-15",
+    "title": "Two links at the end of \"See me work\" opened different places on the home page",
+    "severity": "S3",
+    "requirement": "R3",
+    "steps": [
+      "Open see-me-work.html and click See my results in the closing",
+      "Go back and click Back to home in the footer"
+    ],
+    "expected": "Links that go home land in the same place.",
+    "actual": "See my results landed halfway down the home page, and Back to home at the top. Found by the owner.",
+    "status": "Closed",
+    "retest": "2026-12-24: Verified. The closing button is now Back to home and the footer has Back to top. A test clicks every internal link on both pages at 1440 and 375px in three browsers."
+  },
+  {
+    "id": "BUG-16",
+    "title": "The EdPlus entry on the home page is not the approved version",
+    "severity": "S3",
+    "requirement": "R2, R3, D34",
+    "steps": [
+      "Open the home page",
+      "Read the EdPlus entry in Experience"
+    ],
+    "expected": "As in the approved copy: two sentences and the link Read the full story, which opens see-me-work.html.",
+    "actual": "There was no link. A Technical details expander repeated four points from the See me work page. The facts were correct.",
+    "status": "Closed",
+    "retest": "2026-12-24: Verified in three browsers. The words match the approved copy, and the link opens the page."
+  },
+  {
+    "id": "BUG-17",
+    "title": "WebKit: a very quick reload of a part link stays at the top",
+    "severity": "S4",
+    "requirement": "R12",
+    "steps": [
+      "In WebKit at 1366x625, open see-me-work.html#part-4",
+      "Reload at once"
+    ],
+    "expected": "The page shows part 4.",
+    "actual": "4 of 4 tries stayed at the top. Part 4 was open and focused, but below the screen. With half a second before the reload it worked.",
+    "status": "Closed",
+    "retest": "2026-12-24: Verified. 16 of 16 reloads in each of three browsers, half of them at once, at two window sizes. A new automated test covers it."
+  }
+]

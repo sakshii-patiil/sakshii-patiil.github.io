@@ -1,0 +1,76 @@
+[
+  {
+    "id": "GAP-U01",
+    "title": "Two looks on one site",
+    "where": "Whole page compared with the home page",
+    "problem": "The mock uses square panels and yellow buttons. The approved home page uses rounded cards and blue buttons.",
+    "fix": "Follow each design on its own page. The header, footer, fonts, dark theme and button shape are shared, so they still belong together. The other choice is rounded cards and blue buttons here too.",
+    "status": "owner decision"
+  },
+  {
+    "id": "GAP-U02",
+    "title": "The header differs from the home page",
+    "where": "Mock page 1",
+    "problem": "The menu wraps onto three lines, the logo is missing, nothing marks the current page, and a 'Light / Dark' box replaces the theme button.",
+    "fix": "Use the home page header, on one line, with 'See me test' marked as the current page.",
+    "status": "fix now"
+  },
+  {
+    "id": "GAP-U03",
+    "title": "No dark theme or phone layout",
+    "where": "Whole mock",
+    "problem": "Only a light desktop version is drawn. The stage list and the four-column table do not fit a phone.",
+    "fix": "Add dark colours. On a phone, cards and table rows stack, and the stage list becomes a 'Stage 1 of 9' bar that opens.",
+    "status": "fix now"
+  },
+  {
+    "id": "GAP-U04",
+    "title": "Answers and controls have no states",
+    "where": "Mock pages 4 to 10",
+    "problem": "Yellow marks both the current stage and ordinary answers, so unchosen answers look selected. Hover, focus and unanswered states are not drawn.",
+    "fix": "Answers start white with an empty circle. Only the chosen one turns yellow, with a check. Hover and keyboard focus are defined for every control.",
+    "status": "fix now"
+  },
+  {
+    "id": "GAP-U05",
+    "title": "Colours compete",
+    "where": "Mock pages 3 to 10",
+    "problem": "Next is two different browns. Pink, coral and red are mixed. The failing API card is the palest of the three, so the bug stands out least.",
+    "fix": "One yellow for Next. One coral family for problems. The API card is solid coral.",
+    "status": "fix now"
+  },
+  {
+    "id": "GAP-U06",
+    "title": "Text sizes jump between stages",
+    "where": "Mock pages 4 to 10",
+    "problem": "The stage 5 text is larger than its heading and breaks mid-phrase, and the stage 8 heading is larger than the others.",
+    "fix": "One heading size, one takeaway size and one callout size for all nine stages.",
+    "status": "fix now"
+  },
+  {
+    "id": "GAP-U07",
+    "title": "No style for code or error text",
+    "where": "Mock page 9",
+    "problem": "The error message is ordinary text with blue numbers. There is no style for the Java and SQL.",
+    "fix": "One code block style in both themes, which scrolls inside itself on a phone.",
+    "status": "no longer applies",
+    "note": "The page no longer shows code or error text (D34)."
+  },
+  {
+    "id": "GAP-U08",
+    "title": "How the stages work is not defined",
+    "where": "Mock pages 4 to 10",
+    "problem": "Slides do not show what happens with a direct link, the browser's Back button, a keyboard, a screen reader, printing or no JavaScript. The background also flips at every stage.",
+    "fix": "Each stage has its own link. Moving to a stage puts focus on its title. Print and no-JavaScript show all nine in order. The background stays white in the stage area and alternates between sections.",
+    "status": "fix now"
+  },
+  {
+    "id": "GAP-U09",
+    "title": "The made-up label scrolls away",
+    "where": "Mock page 3",
+    "problem": "The label appears once, above the case title. A visitor at stage 6 or at the report no longer sees that the case is made up.",
+    "fix": "Keep the label in view through the case, with a short version on phones, and close the case with a yellow band before the real toolkit.",
+    "status": "no longer applies",
+    "note": "The page no longer has a made-up case to label (D34)."
+  }
+]

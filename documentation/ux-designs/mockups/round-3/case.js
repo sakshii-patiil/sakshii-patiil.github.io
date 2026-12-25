@@ -1,5 +1,5 @@
 // Turns the case file into a stepper with two decisions.
-// index.html holds the whole case as a readable document. Every control is made
+// case.html holds the whole case as a readable document. Every control is made
 // here, so without JavaScript there are no dead buttons. Nothing is stored or sent.
 (() => {
   const layout = document.querySelector(".case-layout");
@@ -167,7 +167,7 @@
     // Stages differ in height, so the heading may now be off screen, or under the
     // header or the sample label below it.
     const { top, bottom } = heading.getBoundingClientRect();
-    const covered = document.querySelector(".sample-lead").getBoundingClientRect().bottom;
+    const covered = layout.closest(".case").querySelector(".sample-lead").getBoundingClientRect().bottom;
     if (top < covered || bottom > window.innerHeight) {
       layout.scrollIntoView({ behavior: "instant", block: "start" });
     }

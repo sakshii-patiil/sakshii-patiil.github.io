@@ -196,3 +196,52 @@ Decisions made while writing [the plan](PLAN.md). Requirements set by the owner 
 - **Rejected:** Waiting for the phone and screen reader checks. Automated layout, keyboard and structure checks cover part of that risk, and the phone script needs the live site.
 - **Update, 2026-12-24 (R3 and LinkedIn):** The gate says that "not tested" on R3 is a no-go, and R3 was only partly tested. The original entry listed LinkedIn as untested but did not say that this touches the gate. LinkedIn blocks automated requests, so nobody has confirmed that the link opens the right profile. The go stands: R3 says this block is not a failure and asks for an exact check of the address, and the address matches the one the owner gave. The owner is being asked to open the link once. If it is wrong, it is an S2 bug and `go` is set to false until it is fixed.
 - **Update, 2026-12-24 (live check):** QA has checked the live site and found no S1 or S2. BUG-14 is closed, and BUG-13 (S3) is the only open bug. The results and remaining untested items are in the [audit](../qa-audits/2026-12-24-audit.md#live-site-2026-12-24).
+
+## D31. A real work example leads the new home page
+- **Date:** 2026-12-24
+- **Status:** Waiting for the owner's approval of the round 3 design and of the example's wording. Nothing on the live site changes before that.
+- **Decision:** Yes, show one real example: the regression testing work at EdPlus at Arizona State University, told as problem, what I did and result. It comes straight after the first screen, before Results. The first screen's side panel shows its before and after instead of the made-up case.
+- **Made-up login case:** It stays, still labelled as made up, as a short card after the AI section that links to its own page.
+- **Backups:** State Street and Deloitte stay as short lines in Results and Experience, not as full stories.
+- **To keep the page near 450 words:** Remove the EdPlus card from Results, the EdPlus result from Experience, and the small table and longer text from the made-up case.
+- **Reason:** Real work is stronger evidence than a sample. This example needs no finance or healthcare knowledge, has a clear before and after, and covers both speed and quality. It follows D12, which puts real results ahead of the made-up case.
+- **Facts:** The example uses only what the owner's resume states.
+- **Rejected:** Leading with State Street, whose results need more finance background to follow; leading with Deloitte, whose bug findings are real but have no before and after; three full examples, which would make the page long again.
+- **Update, 2026-12-24:** D32 replaces the round 3 design. The example stays, and its place and the Results changes are now set by D32.
+
+## D32. The owner's Figma design replaces round 3
+- **Date:** 2026-12-24
+- **Status:** Being built on a separate branch. The owner sees the built version before anything goes live.
+- **Decision:** The owner shared a Figma design and asked for its UI with the PM's content. Its look, components and section order replace the round 3 mockups. The final words are in [round-4-content.md](../ux-designs/round-4-content.md). The site becomes two pages: a short home page and `login-bug.html` for the made-up case.
+- **D31:** The EdPlus example and its wording stay. Its place changes: it follows Results, as in the Figma design. The 2-hour card leaves Results because the example's headline says it, and the 35% AI testing agent result takes its place.
+- **Kept from the first release:** 42%, 28%, the code repositories and how I report at work move into Technical details. Degrees, certifications and the film link become short lines in existing sections.
+- **Case page:** The nine stages keep their concrete evidence: criteria, data, API results, code, SQL and before and after checks. One release choice remains, with nothing selected at first. The question about the biggest missing answer becomes plain text.
+- **Not decided:** A resume button. Its places are marked, and nothing shows until the owner decides.
+- **Reason:** The owner chose this look, and visitors who do not work in QA found the first version too dense. A short page with expanders serves both readers.
+- **Rejected:** The sample copy in the design file where it was generic or differed from the brief; new sections for the content the design left out.
+- **Update, 2026-12-24 (the testing gets its own tab):** The owner asked for the testing in a separate tab with a catchy name. The menu item and home card are now "See me test", and the page heading is "What you get when you hire me". The page opens with a short introduction for the person hiring, then the labelled made-up case, then the full testing toolkit, which moves there from Skills on the home page. The file name stays `login-bug.html`. Runner-up: "Why hire me". It promises reasons to hire, which are mostly on the home page, while this page shows the work.
+
+## D33. The owner's new mock sets the "See me test" page
+- **Date:** 2026-12-24
+- **Status:** Reviewed. Building waits for the design review. The owner sees the built version before anything goes live.
+- **Decision:** The owner sent a mock of the "See me test" page and asked for a data and a design review. It now sets that page's layout: three opening cards, a case header with three state cards, and nine stages with Back and Next. The home page keeps the Figma design (D32).
+- **Content:** The mock's words stay where they are true and plain. Where they differ from the case, the case wins. The final words are in [round-4-content.md](../ux-designs/round-4-content.md), and the gaps are in [2026-12-24-mock-review-data.json](2026-12-24-mock-review-data.json).
+- **Depth:** Each stage shows one takeaway and one piece of evidence. Criteria, code, SQL and notes sit behind expanders.
+- **Changes to D32 for this page:** The stage 2 question returns. The release question moves from the case header to stage 8. AI ideas move into stages 3 and 4. A short closing is added after the toolkit.
+- **For the owner:** Whether to keep the toolkit and the closing, which the mock does not show. The PM recommends both.
+- **Reason:** The mock is easier to follow for someone hiring, and the expanders keep the proof a QA lead looks for.
+- **Rejected:** Using the mock's data as drawn, because some results contradict the case; showing all evidence at once.
+- **Update, 2026-12-24:** The mock's design stays. D34 replaces the made-up case with real work, so its nine stages and two questions no longer apply.
+
+## D34. Real work replaces the made-up case
+- **Date:** 2026-12-24
+- **Status:** Being built. The owner sees the built version before anything goes live.
+- **Decision:** The owner asked for real work with actual results on this page and chose the EdPlus example from D31. The page is now "See me work" (`see-me-work.html`). In the mock's design, it shows the problem, what I did and the result in the owner's chosen words, then five parts of the work. The made-up login case is taken off the site.
+- **Menu:** The tab has no highlight, as the owner asked. "Work" becomes "Results", and the hero button becomes "See my results", so that the names do not clash.
+- **Home page:** One short EdPlus feature links to the page. The full story, the EdPlus technical details and the code list appear only there.
+- **Other jobs:** State Street and Deloitte stay as short lines.
+- **Login case:** Its bug report and release decision are kept in [login-case-copy.md](../ux-designs/login-case-copy.md). It stays on the live site until the redesign replaces it.
+- **Review gaps:** Ten gaps from the mock review existed only because of the login case. They are marked "no longer applies" in the two review files.
+- **Facts:** Only what the owner's resume states. The page says the five parts are not a timeline, because the resume gives no order.
+- **Reason:** Real work with results is stronger evidence for someone hiring.
+- **Rejected:** Keeping the made-up case beside real work, which could blur which is which; State Street as the main story, which needs more finance background.

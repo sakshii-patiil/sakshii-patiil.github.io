@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Mockup, round 3: sample case page</title>
+  <!-- Mockup, round 3, for the owner to review. Not the live site. -->
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+  <script src="menu.js" defer></script><script src="case.js" defer></script>
+</head>
+<body class="r3">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><g id="bug"><path fill="none" stroke="currentColor" stroke-width="3.5" d="M14 19 6 14V7M13 27H4M14 34 7 40V46M34 19 42 14V7M35 27H44M34 34 41 40V46M20 8 16 2M28 8 32 2"/>
+                  <path fill="currentColor" d="M18 7H30L34 16H14Z"/>
+                  <path fill="#ff6a57" d="M12 18H22.5V45L13 36ZM25.5 18H36L35 36 25.5 45Z"/>
+                </g></svg>
+<a class="skip-link button" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="site-name display" href="home.html">Sakshi Patil</a>
+
+    <!-- Two copies of the links; CSS shows one at a time. The small one works without JavaScript. -->
+    <nav class="nav-wide" aria-label="Sections">
+      <a href="home.html#work">Work</a>
+      <a href="home.html#ai">AI</a>
+      <a href="case.html" class="here" aria-current="page">Sample case</a>
+      <a href="home.html#projects">Projects</a>
+      <a href="home.html#about">About</a>
+      <a href="home.html#contact">Contact</a>
+    </nav>
+    <details class="menu">
+      <summary>Menu</summary>
+      <nav aria-label="Sections">
+      <a href="home.html#work">Work</a>
+      <a href="home.html#ai">AI</a>
+      <a href="case.html" class="here" aria-current="page">Sample case</a>
+      <a href="home.html#projects">Projects</a>
+      <a href="home.html#about">About</a>
+      <a href="home.html#contact">Contact</a>
+    </nav>
+    </details>
+
+    <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" hidden>
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path fill="currentColor" d="M12 2a10 10 0 0 1 0 20Z"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="case" id="top"><div class="container">
+<h1 class="case-title display">The account was locked. The system still let people in.</h1>
+<p class="sample-label"><span class="sample-lead">Sample case.</span> <span>The product, accounts, tickets and results are made up. No AI runs on this page.</span></p>
+<div class="brief">
+<div><h2>What happened</h2><p>After five wrong passwords, an account should lock. The login page showed the lock. The system behind it never checked, so the right password still worked.</p></div>
+<div><h2>Why it matters</h2><p>The lock is there to stop people guessing passwords. Without it, they can keep going.</p></div>
+<div class="attention"><h2>My decision</h2><p class="display">Hold the release</p><p>I would release only once the system refuses locked accounts. The fixed version does, so it can go.</p></div>
+</div>
+<p class="jump"><a href="#report">Bug report</a><a href="#reporting">How I report at work</a><a href="#stages">The case in nine stages</a></p>
+<h2 class="sub" id="report">The bug report</h2>
+<article class="evidence report">
+        <div class="evidence-header">
+          <p class="evidence-meta"><span class="ticket-id">DEMO-117</span> <span class="evidence-link">Linked to <span class="nowrap">DEMO-101</span></span></p>
+          <h3>Locked account can still sign in through the login API</h3>
+        </div>
+        <dl>
+          <div><dt>Severity</dt><dd>Critical</dd></div>
+          <div><dt>Impact</dt><dd>Lockout can be bypassed, so password guessing can continue.</dd></div>
+          <div>
+            <dt>Steps</dt>
+            <dd>
+              <ol>
+                <li>Enter a wrong password for cora@example.com 5 times on the login page. The page shows the locked message.</li>
+                <li>Send <code>POST /api/login</code> with <code>validPassword</code>.</li>
+                <li>Look for a session created after <code>locked_at</code>.</li>
+              </ol>
+            </dd>
+          </div>
+          <div><dt>Expected</dt><dd>403 <code>ACCOUNT_LOCKED</code>, and no session.</dd></div>
+          <div><dt>Actual</dt><dd>200 and a session, on build 41.</dd></div>
+          <div>
+            <dt>Evidence</dt>
+            <dd>
+              <ul class="strip">
+                <li class="ok">Page <b>Locked, 14:02:10</b></li>
+                <li class="critical">API <b>200 and a session</b></li>
+                <li class="critical">Database <b>Session 9001, 14:05:32</b></li>
+              </ul>
+            </dd>
+          </div>
+          <div><dt>Root cause</dt><dd>The lock is saved correctly, and the login API never reads it.</dd></div>
+          <div><dt>Fix</dt><dd>Build 42: the login API checks the lock on the server before it creates a session.</dd></div>
+          <div><dt>Verification</dt><dd>On build 42, a locked account gets the same 403 reply for a right or wrong password, and no new session appears in the database.</dd></div>
+          <div><dt>Release decision</dt><dd><span class="tag attention">Hold build 41</span> <span class="tag ok">Go for build 42</span></dd></div>
+          <div><dt>Open risk</dt><dd>Existing sessions may outlive the lock. The message may reveal that an account exists. Any other route that creates a session needs the same check.</dd></div>
+          <div><dt>Prevention</dt><dd>Ask "Where is this rule enforced?" in story review, and run the locked-account API check on every pull request.</dd></div>
+        </dl>
+      </article>
+</div></section>
+
+<section id="reporting"><div class="container">
+<h2>How I report at work</h2>
+<p class="real">This part is real, not from the sample case.</p>
+<div class="at-work">
+<div><h3>State Street</h3><p>Allure reports published from CI.</p></div>
+<div><h3>EdPlus at Arizona State University</h3><p>Root causes in Jira and Confluence, with execution traces, HAR logs and test coverage metrics.</p></div>
+<div><h3>Deloitte</h3><p>Defect lifecycles in Jira.</p></div>
+<div><h3>In my projects</h3><p>TestRail-ready exports from the AI test case project. SNS notifications and S3 artifacts from the cloud API framework.</p></div>
+<div><h3>See it for real</h3><p>This site has its own <a href="https://github.com/sakshii-patiil/sakshii-patiil.github.io/tree/main/documentation/qa-audits">QA audits</a> and <a href="https://github.com/sakshii-patiil/sakshii-patiil.github.io/tree/main/documentation/pm-decisions">decision log</a>, in the public repository.</p></div>
+</div>
+</div></section>
+
+<section class="case" id="stages"><div class="container">
+<h2>The case in nine stages</h2>
+<p class="sample-label"><span class="sample-lead">Sample case.</span> <span>The product, accounts, tickets and results are made up. No AI runs on this page.</span></p>
+<div class="case-layout">
+      <div class="stages">
+
+        <article class="stage" data-name="Story and ticket">
+          <h3>1. User story and Jira ticket</h3>
+          <div class="ticket">
+            <p class="ticket-meta"><span class="ticket-id">DEMO-101</span> <span>Story</span> <span>Priority: High</span></p>
+            <div class="ticket-body">
+              <p class="quote">As an account holder, I want my account locked after repeated failed sign-ins, so that nobody can keep guessing my password.</p>
+              <h4>Acceptance criteria</h4>
+              <ol class="criteria">
+                <li>A correct email and password sign the user in.</li>
+                <li>A wrong password shows "Email or password is incorrect."</li>
+                <li>After 5 failed attempts in a row, the account is locked.</li>
+                <li>A locked user sees "Your account is locked. Reset your password to unlock it."</li>
+              </ol>
+            </div>
+          </div>
+        </article>
+
+        <article class="stage" data-name="What the story misses">
+          <h3>2. What the story does not say</h3>
+          <p class="stage-intro">The criteria are clear. The risk is in what they leave out.</p>
+          <div class="decision">
+            <h4>Which missing answer is the biggest risk?</h4>
+            <ul class="options">
+              <li>
+                <p class="option-name">Does a successful sign-in reset the count?</p>
+                <p class="option-result">Worth asking. A wrong answer locks real users too early, but it is visible and recoverable.</p>
+              </li>
+              <li data-best>
+                <p class="option-name">Where is the lock enforced: the page or the server?</p>
+                <p class="option-result"><span class="tag ok">Biggest risk</span> If only the page enforces it, anyone who calls the API goes around it.</p>
+              </li>
+              <li>
+                <p class="option-name">Does the locked message reveal that an account exists?</p>
+                <p class="option-result">A real exposure, but it does not let anyone in. Raise it separately.</p>
+              </li>
+            </ul>
+          </div>
+          <div class="outcome">
+            <h4>Added to <span class="ticket-id">DEMO-101</span> before testing</h4>
+            <p>A successful sign-in resets the count.</p>
+            <ol class="criteria" start="5">
+              <li>The login API refuses a locked account with the same reply for a right or wrong password, and creates no session.</li>
+            </ol>
+            <p>The same reply matters, because a different one would confirm a guessed password.</p>
+          </div>
+          <p class="measure"><b>Also open:</b> do sessions that already exist end when the account locks?</p>
+        </article>
+
+        <article class="stage" data-name="Test plan">
+          <h3>3. Test plan</h3>
+          <div class="columns wide-first">
+            <div>
+              <h4>Risks, highest first</h4>
+              <ol class="risks">
+                <li><span class="tag critical">1</span> <p><b class="display">Lock bypass</b><br>API and database</p></li>
+                <li><span class="tag attention">2</span> <p><b>Wrong lock count</b><br>4th, 5th and 6th attempt</p></li>
+                <li><span class="tag outlined">3</span> <p><b>A locked user cannot recover</b><br>Reset unlocks the account</p></li>
+              </ol>
+            </div>
+            <div>
+              <h4>Exit</h4>
+              <p>All five criteria pass at the right level, and no critical bug is open.</p>
+              <h4>Not covered</h4>
+              <p>Load, and attacks spread across many accounts.</p>
+            </div>
+          </div>
+          <div>
+            <h4>AI-drafted ideas, with my verdicts</h4>
+            <div class="verdict keep">
+              <p class="verdict-word display"><span>Keep</span></p>
+              <p class="draft">Try 4, 5 and 6 failed attempts</p>
+              <p class="reason">It covers both sides of the limit.</p>
+            </div>
+            <div class="verdict change">
+              <p class="verdict-word display"><span>Change</span></p>
+              <p class="draft">Use the correct password on a locked account and expect the locked message <mark>on the page</mark> <ins>at the API and in the database too</ins></p>
+              <p class="reason">The page alone proves little. I add the same check at the API and in the database.</p>
+            </div>
+            <div class="verdict reject">
+              <p class="verdict-word display"><span>Reject</span></p>
+              <p class="draft"><del>Check that the account unlocks after 30 minutes</del></p>
+              <p class="reason">The story has no such rule. The draft made it up.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="stage" data-name="Test data">
+          <h3>4. Test data</h3>
+          <!-- Roles are explicit because the small-screen layout changes "display", which can drop table semantics. -->
+          <table role="table">
+            <caption>Four accounts, one job each</caption>
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" scope="col">User id</th>
+                <th role="columnheader" scope="col">Account</th>
+                <th role="columnheader" scope="col">Starting state</th>
+                <th role="columnheader" scope="col">Used for</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row">
+                <th role="rowheader" scope="row">101</th>
+                <td role="cell" data-label="Account"><span>ana@example.com</span></td>
+                <td role="cell" data-label="Starting state"><span>Active, 0 failures</span></td>
+                <td role="cell" data-label="Used for"><span>Normal sign-in</span></td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">102</th>
+                <td role="cell" data-label="Account"><span>ben@example.com</span></td>
+                <td role="cell" data-label="Starting state"><span>Active, 4 failures</span></td>
+                <td role="cell" data-label="Used for"><span>The 5th failure</span></td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">103</th>
+                <td role="cell" data-label="Account"><span>cora@example.com</span></td>
+                <td role="cell" data-label="Starting state"><span>Active, 0 failures</span></td>
+                <td role="cell" data-label="Used for"><span>Lock through the page, then check the API and database</span></td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">104</th>
+                <td role="cell" data-label="Account"><span>dan@example.com</span></td>
+                <td role="cell" data-label="Starting state"><span>Locked</span></td>
+                <td role="cell" data-label="Used for"><span>Wrong password while locked</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="measure">Setup creates the accounts and generates the passwords. They are never written in the test or report. Only <code>validPassword</code> and <code>wrongPassword</code> appear.</p>
+          <div>
+            <h4>AI draft</h4>
+            <div class="verdict reject">
+              <p class="verdict-word display"><span>Reject</span></p>
+              <p class="draft"><del>Reuse one locked account in every test</del></p>
+              <p class="reason">Parallel tests would change each other's data.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="stage" data-name="Exploratory testing">
+          <h3>5. Exploratory testing</h3>
+          <p class="stage-intro"><b>Charter:</b> explore lockout with wrong, right and repeated sign-ins, to find out where the lock really lives.</p>
+          <div class="columns">
+            <div>
+              <h4>Session notes</h4>
+              <ul class="bullets">
+                <li>Cora's 5th wrong password at 14:02:10 shows the locked message. Criteria 3 and 4 look fine.</li>
+                <li>After a reload, the correct password still shows the locked message.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>The clue, in the network panel</h4>
+              <ul class="network">
+                <li><code>POST /api/lock-status</code> <span>Called</span></li>
+                <li class="attention"><code>POST /api/login</code> <span>No call</span></li>
+              </ul>
+              <p>The page is stopping the sign-in itself.</p>
+            </div>
+          </div>
+          <p class="next-question display">Next question: what does the API do without the page?</p>
+          <ul class="strip">
+            <li class="ok">Page <b>Locked</b></li>
+            <li class="unchecked">API <b>Not checked yet</b></li>
+            <li class="unchecked">Database <b>Not checked yet</b></li>
+          </ul>
+        </article>
+
+        <article class="stage" data-name="API checks">
+          <h3>6. REST Assured API checks</h3>
+          <p class="stage-intro">Sign-ins are <code>POST /api/login</code>, on build 41. After Ben's 5th failure, <code>POST /api/lock-status</code> confirms the lock.</p>
+          <table role="table">
+            <caption>Login API results</caption>
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" scope="col">Account and password</th>
+                <th role="columnheader" scope="col">Expected</th>
+                <th role="columnheader" scope="col">Actual</th>
+                <th role="columnheader" scope="col">Result</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row">
+                <th role="rowheader" scope="row">Ana, correct</th>
+                <td role="cell" data-label="Expected"><span>200 and a session</span></td>
+                <td role="cell" data-label="Actual"><span>200 and a session</span></td>
+                <td role="cell" data-label="Result"><span class="pass">Pass</span></td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Ben, wrong (5th failure)</th>
+                <td role="cell" data-label="Expected"><span>401, then locked</span></td>
+                <td role="cell" data-label="Actual"><span>401, then locked</span></td>
+                <td role="cell" data-label="Result"><span class="pass">Pass</span></td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Dan, locked, wrong</th>
+                <td role="cell" data-label="Expected"><span>403 <code>ACCOUNT_LOCKED</code></span></td>
+                <td role="cell" data-label="Actual"><span>401</span></td>
+                <td role="cell" data-label="Result"><span class="fail">Fail</span></td>
+              </tr>
+              <tr role="row" class="critical">
+                <th role="rowheader" scope="row">Cora, locked, correct</th>
+                <td role="cell" data-label="Expected"><span>403 <code>ACCOUNT_LOCKED</code>, no session</span></td>
+                <td role="cell" data-label="Actual"><span>200 and a session</span></td>
+                <td role="cell" data-label="Result"><span class="fail">Fail, critical</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div>
+            <h4 class="with-bug"><svg class="bug" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#bug"/></svg>The check that caught it</h4>
+<pre tabindex="0" role="region" aria-label="REST Assured check"><code>given()
+  .contentType(ContentType.JSON)
+  .body(Map.of("email", "cora@example.com",
+               "password", validPassword))
+.when()
+  .post("/api/login")
+.then()
+  <mark>.statusCode(403)</mark>
+  .body("code", equalTo("ACCOUNT_LOCKED"))
+  .body("sessionToken", nullValue());</code></pre>
+            <p class="output critical"><samp>Expected status code &lt;403&gt; but was &lt;200&gt;.</samp></p>
+          </div>
+          <ul class="strip">
+            <li class="ok">Page <b>Locked</b></li>
+            <li class="critical">API <b>Signed in</b></li>
+            <li class="unchecked">Database <b>Not checked yet</b></li>
+          </ul>
+        </article>
+
+        <article class="stage" data-name="Database validation">
+          <h3>7. Database validation</h3>
+<pre tabindex="0" role="region" aria-label="SQL query"><code>SELECT u.id, u.is_locked, u.locked_at,
+       s.id AS session_id, s.created_at
+FROM users u
+LEFT JOIN sessions s
+  ON s.user_id = u.id
+  <mark>AND s.created_at &gt; u.locked_at</mark>
+WHERE u.email = 'cora@example.com';</code></pre>
+          <table class="query-result" role="table">
+            <caption>One row returned</caption>
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" scope="col">id</th>
+                <th role="columnheader" scope="col">is_locked</th>
+                <th role="columnheader" scope="col">locked_at</th>
+                <th role="columnheader" scope="col">session_id</th>
+                <th role="columnheader" scope="col">created_at</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row">
+                <td role="cell" data-label="id"><span>103</span></td>
+                <td role="cell" data-label="is_locked"><span>true</span></td>
+                <td role="cell" data-label="locked_at"><span class="tag ok">14:02:10</span></td>
+                <td role="cell" data-label="session_id"><span class="tag critical">9001</span></td>
+                <td role="cell" data-label="created_at"><span class="tag critical">14:05:32</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="columns">
+            <div>
+              <h4>Expected</h4>
+              <p>No session after the lock.</p>
+            </div>
+            <div>
+              <h4>Actual</h4>
+              <p>Session 9001.</p>
+            </div>
+          </div>
+          <p class="measure">The lock is saved correctly, and the login API never reads it. That rules out a display fault or a failed save.</p>
+          <ul class="strip">
+            <li class="ok">Page <b>Locked</b></li>
+            <li class="critical">API <b>Signed in</b></li>
+            <li class="critical">Database <b>Locked, with a new session</b></li>
+          </ul>
+        </article>
+
+        <article class="stage" data-name="Report and release">
+          <h3>8. Reporting</h3>
+          <div class="ticket">
+            <p class="ticket-meta"><span class="ticket-id">DEMO-117</span> <span>Bug, linked to <span class="nowrap">DEMO-101</span></span> <span class="tag critical">Critical</span></p>
+            <div class="ticket-body">
+              <p class="quote">Locked account can still sign in through the login API.</p>
+              <p>Lockout can be bypassed, so password guessing can continue.</p>
+            </div>
+          </div>
+          <div class="decision">
+            <h4>Release or hold?</h4>
+            <ul class="options">
+              <li>
+                <p class="option-name">Release: the page shows the lock, and most people use the page</p>
+                <p class="option-result">Not safe. The lock is there to stop attackers, and they do not need the page.</p>
+              </li>
+              <li>
+                <p class="option-name">Release now and fix it later as a known issue</p>
+                <p class="option-result">Reasonable for a bug with a workaround. This has none, and criterion 5 fails.</p>
+              </li>
+              <li data-best>
+                <p class="option-name">Hold until the API refuses locked accounts and the fix is verified</p>
+                <p class="option-result"><span class="tag attention">My call</span> The cost is a later release. The fix is in one place and the retest is focused. If the date cannot move, ship without the lockout feature and do not announce it.</p>
+              </li>
+            </ul>
+          </div>
+          <p><a class="strong" href="#report">Read the full report</a></p>
+        </article>
+
+        <article class="stage" data-name="Automation">
+          <h3>9. Automation</h3>
+          <p class="stage-intro">Fix in build 42: the login API checks the lock on the server before it creates a session.</p>
+          <table role="table">
+            <caption>Checks before and after the fix</caption>
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" scope="col">Check</th>
+                <th role="columnheader" scope="col">Level</th>
+                <th role="columnheader" scope="col">Build 41</th>
+                <th role="columnheader" scope="col">Build 42</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row">
+                <th role="rowheader" scope="row">Locked account, correct password: 403, and no new session in the database</th>
+                <td role="cell" data-label="Level"><span>REST Assured and SQL</span></td>
+                <td role="cell" data-label="Build 41"><span class="fail">Fail</span></td>
+                <td role="cell" data-label="Build 42"><span class="pass">Pass</span></td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Locked account, wrong password, such as a 6th attempt: the same 403 reply</th>
+                <td role="cell" data-label="Level"><span>REST Assured</span></td>
+                <td role="cell" data-label="Build 41"><span class="fail">Fail</span></td>
+                <td role="cell" data-label="Build 42"><span class="pass">Pass</span></td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">4th failure leaves the account open; 5th locks it, checked in <code>is_locked</code></th>
+                <td role="cell" data-label="Level"><span>REST Assured and SQL</span></td>
+                <td role="cell" data-label="Build 41"><span class="pass">Pass</span></td>
+                <td role="cell" data-label="Build 42"><span class="pass">Pass</span></td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Successful sign-in resets the count: 4 more failures leave the account open</th>
+                <td role="cell" data-label="Level"><span>REST Assured and SQL</span></td>
+                <td role="cell" data-label="Build 41"><span class="pass">Pass</span></td>
+                <td role="cell" data-label="Build 42"><span class="pass">Pass</span></td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Password reset unlocks the account, checked in <code>is_locked</code></th>
+                <td role="cell" data-label="Level"><span>REST Assured and SQL</span></td>
+                <td role="cell" data-label="Build 41"><span class="pass">Pass</span></td>
+                <td role="cell" data-label="Build 42"><span class="pass">Pass</span></td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Locked message appears</th>
+                <td role="cell" data-label="Level"><span>Playwright, one test</span></td>
+                <td role="cell" data-label="Build 41"><span class="pass">Pass</span></td>
+                <td role="cell" data-label="Build 42"><span class="pass">Pass</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="measure">The API checks run on every pull request, because that is where the rule lives. One page test is enough for the message. Exploring stays manual.</p>
+          <ul class="strip">
+            <li class="ok">Page <b>Locked</b></li>
+            <li class="ok">API <b>Refused, 403</b></li>
+            <li class="ok">Database <b>Locked, no new session</b></li>
+          </ul>
+          <div class="columns">
+            <div>
+              <h4><span class="tag ok">Release call: go for build 42</span></h4>
+              <p>All three layers now agree.</p>
+            </div>
+            <div>
+              <h4>Still open</h4>
+              <p>Whether existing sessions should end at lock, and whether the message reveals that an account exists. Both are with the product owner. Any other route that creates a session needs the same check.</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+</div></section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>Sakshi Patil</span>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+</body>
+</html>

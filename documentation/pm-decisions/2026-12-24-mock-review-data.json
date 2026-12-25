@@ -1,0 +1,90 @@
+[
+  {
+    "id": "GAP-D01",
+    "title": "Dan's result contradicts the case",
+    "where": "Mock page 9, stage 6 table",
+    "problem": "Dan's row says 200 and a session. In the case, Dan uses a wrong password and the API returns 401. The mock's version would mean a wrong password also signs in, which is a different bug.",
+    "fix": "Use: Dan, already locked, wrong password. Expected 403 and no session. Actual 401. Fail.",
+    "status": "no longer applies",
+    "note": "Only concerned the made-up login case, which D34 takes off the site."
+  },
+  {
+    "id": "GAP-D02",
+    "title": "Ben's result is missing and passwords are not shown",
+    "where": "Mock page 9, stage 6 table",
+    "problem": "Stage 4 introduces Ben, but stage 6 never uses the account. The table also leaves out which password was used, so the results cannot be judged.",
+    "fix": "Add Ben's 5th failure (401, then locked, pass). Show right or wrong password in every row, and add a Result column.",
+    "status": "no longer applies",
+    "note": "Only concerned the made-up login case, which D34 takes off the site."
+  },
+  {
+    "id": "GAP-D03",
+    "title": "Cora's starting state is wrong",
+    "where": "Mock page 7, stage 4 table",
+    "problem": "The state says 'locked through the page'. Cora starts active and is locked during the test.",
+    "fix": "Split the column into 'Starts as' and 'Used for'.",
+    "status": "no longer applies",
+    "note": "Only concerned the made-up login case, which D34 takes off the site."
+  },
+  {
+    "id": "GAP-D04",
+    "title": "Design instruction left in as copy",
+    "where": "Mock page 9, stage 6 text",
+    "problem": "'Results table, expected against actual. Highlight this row...' is an instruction, not text for visitors.",
+    "fix": "Replace with the takeaway: 'On build 41, the login API lets a locked account in.'",
+    "status": "no longer applies",
+    "note": "Only concerned the made-up login case, which D34 takes off the site."
+  },
+  {
+    "id": "GAP-D05",
+    "title": "State cards say things the case does not",
+    "where": "Mock page 3, page and database cards",
+    "problem": "'Client form disables submission after threshold' is not in the case. 'Orphan session row concurrently appended' is wrong: the session belongs to the account and was created over three minutes after the lock.",
+    "fix": "Use one plain line per card: the page shows the locked message; the login API returns 200 and a session; the lock is saved, and session 9001 was created after it.",
+    "status": "no longer applies",
+    "note": "Only concerned the made-up login case, which D34 takes off the site."
+  },
+  {
+    "id": "GAP-D06",
+    "title": "Jargon labels",
+    "where": "Mock pages 2 to 10, small labels",
+    "problem": "Labels such as 'Requirements ingestion', 'State repair & seeding', 'Boundary decoupling', 'Go / no-go governance', 'Service layer' and 'Workspace navigation' mean little to a recruiter, and some do not match the stage.",
+    "fix": "Remove them. The stage names already say what each stage is. Use 'See me test' above the page heading.",
+    "status": "fix now"
+  },
+  {
+    "id": "GAP-D07",
+    "title": "Answers are given away and not explained",
+    "where": "Mock page 5 (stage 2) and page 10 (stage 8)",
+    "problem": "'Correct' and 'my call' show before the visitor chooses, and no choice gives a reason.",
+    "fix": "Mark nothing at first. Show a short reason after each choice.",
+    "status": "no longer applies",
+    "note": "Only concerned the made-up login case, which D34 takes off the site."
+  },
+  {
+    "id": "GAP-D08",
+    "title": "Label, promise and AI draft wording",
+    "where": "Mock pages 2, 3 and 6",
+    "problem": "The sample label leaves out tickets and 'No AI runs on this page'. 'Risky gaps get found' promises a result. The changed AI draft drops the correct password, which is the point of the test.",
+    "fix": "Use the full label. Say 'I look for risky gaps before testing starts.' Restore the correct password in the draft.",
+    "status": "no longer applies",
+    "note": "Only concerned the made-up login case, which D34 takes off the site."
+  },
+  {
+    "id": "GAP-D09",
+    "title": "Missing stage, report and evidence",
+    "where": "Mock page 10 and after",
+    "problem": "Stage 9 and the full bug report are not shown, and stages 7 and 8 share one page. The acceptance criteria, test exit, code, SQL and build comparison are missing, so a QA lead sees little depth.",
+    "fix": "Give each of the nine stages its own view and add the report. Show one takeaway and one piece of evidence per stage, with the rest behind an expander.",
+    "status": "no longer applies",
+    "note": "Only concerned the made-up login case, which D34 takes off the site."
+  },
+  {
+    "id": "GAP-D10",
+    "title": "Two sections the mock does not show",
+    "where": "End of the page",
+    "problem": "The mock ends at stage 8. The plan adds a real testing toolkit and a short closing, 'Want this on your team?', with a LinkedIn button.",
+    "fix": "PM recommends keeping both. The owner confirms or removes them when reviewing the built page.",
+    "status": "owner decision"
+  }
+]

@@ -10,6 +10,10 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 ENGINES = ["chromium", "firefox", "webkit"]
+HOME, WORK, MISSING = "", "see-me-work.html", "missing/page"
+
+# The parts of the story, whichever name the page gives them.
+PARTS = 'section[id^="part-"], section[id^="stage-"]'
 
 
 def pytest_addoption(parser):
@@ -82,6 +86,39 @@ def open_page(browser, site):
         context.close()
 
 
-def go_to_stage(page, number):
-    """Opens a case stage at any width, including when the stage list is folded."""
-    page.locator("#stage-list button").nth(number - 1).evaluate("button => button.click()")
+def part_id(page, number):
+    return page.locator(PARTS).nth(number - 1).get_attribute("id")
+
+
+def go_to_part(page, number):
+    """Follows the link in the list of parts, also when the list is folded."""
+    page.locator(f'nav a[href="#{part_id(page, number)}"]').evaluate("link => link.click()")
+    page.locator(PARTS).nth(number - 1).wait_for(state="visible")
+
+
+def open_everything(page):
+    """Shows every part and opens every expander at once."""
+    page.evaluate("""parts => {
+        document.querySelectorAll(parts).forEach(part => { part.hidden = false });
+        document.querySelectorAll('main details').forEach(expander => { expander.open = true });
+    }""", PARTS)
+
+
+# Colour helpers for page scripts: relative luminance and contrast ratio from WCAG 2.2.
+COLOURS = """
+  const parse = c => { const n = c.match(/[\\d.]+/g).map(Number); return n.length < 4 ? [...n, 1] : n; };
+  const light = c => c.slice(0, 3)
+    .map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)
+    .reduce((sum, v, i) => sum + v * [.2126, .7152, .0722][i], 0);
+  const background = e => {
+    for (; e; e = e.parentElement) {
+      const c = parse(getComputedStyle(e).backgroundColor);
+      if (c[3]) return c;
+    }
+    return [255, 255, 255];
+  };
+  const contrast = (one, two) => {
+    const [a, b] = [light(one), light(two)].sort((x, y) => y - x);
+    return (a + .05) / (b + .05);
+  };
+"""

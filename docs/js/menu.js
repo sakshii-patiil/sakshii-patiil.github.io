@@ -1,4 +1,4 @@
-// The small-screen menu is a <details> element, so it opens without this file.
+// The menu on small and medium screens is a <details> element, so it opens without this file.
 // This closes it when a link is chosen, when focus leaves it, and on Escape.
 (() => {
   const menu = document.querySelector(".menu");
