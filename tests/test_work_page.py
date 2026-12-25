@@ -164,9 +164,13 @@ def test_label_stays_through_the_story_only(open_page, width, height):
     assert not missing, "the label is out of view"
 
     code = page.locator("section", has=page.get_by_role("heading", name="Code you can open")).last
-    code.evaluate("e => window.scrollTo(0, e.getBoundingClientRect().top + scrollY)")
-    top = code.bounding_box()["y"]
-    assert all(box["bottom"] <= top + 1 for box in page.evaluate(LABEL_BOXES)), "the label covers the public code"
+    # Read both positions in one call: with two calls, the page can still be scrolling in between.
+    covered = []
+    for above in [300, 100, 60, 30, 10, 0]:
+        code.evaluate("(e, above) => window.scrollTo(0, e.getBoundingClientRect().top + scrollY - above)", above)
+        boxes, top = code.evaluate(f"e => [({LABEL_BOXES})(), e.getBoundingClientRect().top]")
+        covered += [(above, box["bottom"], top) for box in boxes if box["bottom"] > top + 1]
+    assert not covered, "the label covers the public code (distance, label bottom, section top)"
 
 
 def test_label_scrolls_away_in_a_very_low_window(open_page):
