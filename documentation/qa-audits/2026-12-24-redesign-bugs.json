@@ -12,7 +12,7 @@
     "expected": "R9: visible focus that the header does not cover.",
     "actual": "Part of the focused item can sit under the header or the sample label, or past the bottom edge. The least visible case was the stage 6 code block, 11% visible at 1280x600 and 20% at 375x812. A stage list button was 51% visible at 1366x768. Nothing was fully hidden, so WCAG 2.2 AA 2.4.11 is met, and one arrow key press brings the item back. That is why this is S3. Chromium and WebKit do not do this.",
     "status": "Closed",
-    "retest": "2026-12-24: Verified in the redesign. In Firefox every focused item is fully in view, forwards and backwards, on both pages at 1366x625 and 375x812. The live site has the bug until the redesign is published."
+    "retest": "2026-12-24: Verified in the redesign. In Firefox every focused item is fully in view, forwards and backwards, on both pages at 1366x625 and 375x812. Live since 2026-12-24."
   },
   {
     "id": "BUG-15",

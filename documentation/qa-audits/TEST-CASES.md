@@ -513,7 +513,7 @@ How to run the automated tests is in [tests/README.md](../../tests/README.md). T
 | TC-44 | Daily update keeps notes and neutralises titles | R20, R14 | High | Pass |
 | TC-45 | Daily update content | R20 | Medium | Pass |
 | TC-46 | Documents match the site and link correctly | R20 | Medium | Not run for the new version |
-| TC-47 | Workflows on GitHub | R21 | High | Not run for the new version |
+| TC-47 | Workflows on GitHub | R21 | High | Partly tested. The check, publishing and live check passed in run 51692773724. A pull request run and the evening schedule have not been seen |
 
 **TC-41. Workflow permissions and untrusted text**
 

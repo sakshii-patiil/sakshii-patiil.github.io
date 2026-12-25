@@ -1,6 +1,6 @@
 # QA audit of the redesign, 2026-12-24
 
-Full round on the new site in `docs/`: `index.html`, `see-me-work.html` and `404.html`. Written by the QA agent. The test cases are in [TEST-CASES.md](TEST-CASES.md). The audit of the first version, which is still live, is [2026-12-24-audit.md](2026-12-24-audit.md).
+Full round on the new site in `docs/`: `index.html`, `see-me-work.html` and `404.html`. Written by the QA agent. The test cases are in [TEST-CASES.md](TEST-CASES.md). The audit of the first version is [2026-12-24-audit.md](2026-12-24-audit.md).
 
 **Result: no open bugs. QA recommends release.** The round found BUG-16 and BUG-17, and the owner found BUG-15. All three are fixed and retested, and BUG-13 from the first version is closed. The bugs are also in [2026-12-24-redesign-bugs.json](2026-12-24-redesign-bugs.json).
 
@@ -20,7 +20,7 @@ Full round on the new site in `docs/`: `index.html`, `see-me-work.html` and `404
 | BUG-15 | S3 | Two links at the end of "See me work" opened different places on the home page. Found by the owner | Closed |
 | BUG-16 | S3 | The EdPlus entry on the home page is not the approved version | Closed |
 | BUG-17 | S4 | WebKit: a very quick reload of a part link stays at the top | Closed |
-| BUG-13 | S3 | Firefox: a focused item can be partly covered | Closed in this build. The live site has it until the redesign is published |
+| BUG-13 | S3 | Firefox: a focused item can be partly covered | Closed |
 
 ### BUG-15. Two links at the end of "See me work" opened different places
 
@@ -67,7 +67,7 @@ Full round on the new site in `docs/`: `index.html`, `see-me-work.html` and `404
 | R17 No JavaScript | Pass | All five parts show, with no dead control |
 | R18 Hosting | Pass | Relative paths, no build step |
 | R20 Documents | Not tested in this round | Links and privacy only |
-| R21 Workflows | Partly tested | The check job's test commands pass on Windows, and the release step answers "go". They have not run on GitHub yet |
+| R21 Workflows | Partly tested | The check job's test commands pass on Windows, and the release step answers "go". They also pass on GitHub, which published the site. The evening schedule and a pull request run have not been seen yet |
 | Print | Pass | Both pages, from the dark theme: light colours, all parts and details, no menu or Back and Next |
 | Login case removed | Pass | No trace in the pages, styles, scripts or sitemap. `login-bug.html` answers 404 |
 
@@ -76,8 +76,8 @@ Full round on the new site in `docs/`: `index.html`, `see-me-work.html` and `404
 | Gap | Result |
 |---|---|
 | GAP-D06 Jargon labels | Closed. None is left |
-| GAP-D10 Toolkit and closing | Both are built. The owner's choice is not recorded in the decision log yet |
-| GAP-U01 Two looks on one site | Built as proposed: square panels and yellow buttons here, rounded cards and blue buttons on the home page, with a shared header, footer, fonts and themes. The owner's choice is not recorded yet |
+| GAP-D10 Toolkit and closing | Closed. Approved by the owner (D35) |
+| GAP-U01 Two looks on one site | Built as proposed: square panels and yellow buttons here, rounded cards and blue buttons on the home page, with a shared header, footer, fonts and themes. Approved by the owner (D35) |
 | GAP-U02 Header | Closed. Same header on one line. The current page is marked in the code only, as the owner asked later |
 | GAP-U03 Dark theme and phone layout | Closed. Cards stack, and the list becomes a "Part 1 of 5" bar |
 | GAP-U04 Control states | Closed. The answers are gone. Only the open part is yellow in the list, and focus shows on every control |
@@ -89,9 +89,11 @@ Full round on the new site in `docs/`: `index.html`, `see-me-work.html` and `404
 
 - A real phone, Safari itself and a screen reader. The steps are in [manual-check-script.md](manual-check-script.md)
 - Lighthouse, and zoom in a real browser
-- The new version on GitHub Actions and on the live site
 
-## Before publishing
+## Live site, 2026-12-24
 
-- The owner's choices on GAP-D10 and GAP-U01 should be in the decision log.
-- `release.json` already says go, from the first release. Merging to `main` publishes the redesign at once if the checks pass on GitHub.
+- **Published:** GitHub run 51692773724. The check, the publishing and the live site check all passed.
+- **First try:** Run 51691882142 stopped before publishing, with 377 passed and 1 failed: the label test, in Firefox at 768px. The overlap could not be reproduced on the page. The test now reads both positions in one call, checks more scroll positions, and still fails when the label is made to overlap. See the dev log.
+- **Files:** All 17 files answer and match `docs/`.
+- **By script in Chromium, Firefox and WebKit:** the menu, Next and "Back to home" work, with no console error and no third-party request.
+- **Still to do by a person:** open the LinkedIn link, and test on a phone and with a screen reader.
