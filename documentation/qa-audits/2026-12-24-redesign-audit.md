@@ -53,7 +53,7 @@ Full round on the new site in `docs/`: `index.html`, `see-me-work.html` and `404
 |---|---|---|
 | R1 Accuracy | Pass | Both pages read against the brief. Every number is on the approved list. 88% and "Not to scale" appear nowhere |
 | R2 Completeness | Pass | Every approved sentence is there, in order. The home page is under 480 visible words |
-| R3 Links | Pass, LinkedIn not verified | All internal links land correctly. Seven GitHub addresses and the film answered 200. LinkedIn answered 999, its block for automated requests, so a person must open it |
+| R3 Links | Pass | All internal links land correctly. Seven GitHub addresses and the film answered 200. LinkedIn blocks automated requests, so the button was clicked in a real browser on 2026-12-26, and it opened the right profile |
 | R4, R5 Design | Pass, by eye | Compared with DESIGN.md. "See me work" looks like every other menu item, on desktop and phone |
 | R6 Responsive | Pass | 320, 375, 768, 1024 and 1440px, 720x450, 320x256, every part, and everything open. 200% text at 1440 and 375px |
 | R7 Themes | Pass | Follows the system, and the choice carries across all three pages |
@@ -96,4 +96,5 @@ Full round on the new site in `docs/`: `index.html`, `see-me-work.html` and `404
 - **First try:** Run 51691882142 stopped before publishing, with 377 passed and 1 failed: the label test, in Firefox at 768px. The overlap could not be reproduced on the page. The test now reads both positions in one call, checks more scroll positions, and still fails when the label is made to overlap. See the dev log.
 - **Files:** All 17 files answer and match `docs/`.
 - **By script in Chromium, Firefox and WebKit:** the menu, Next and "Back to home" work, with no console error and no third-party request.
-- **Still to do by a person:** open the LinkedIn link, and test on a phone and with a screen reader.
+- **Phones, 2026-12-26:** the live site was tapped through as an emulated iPhone 15, iPhone SE and Pixel 7: menu, all five parts, and back home. No sideways scroll or error, and every button is at least 44px high.
+- **Still to do by a person:** test on a real phone and with a screen reader.

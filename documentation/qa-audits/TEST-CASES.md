@@ -15,7 +15,7 @@ How to run the automated tests is in [tests/README.md](../../tests/README.md). T
 | TC-04 | The label stays in view through the story only | R1 | High | Pass |
 | TC-05 | Both pages have the approved words, in order | R2 | High | Pass |
 | TC-06 | Outbound links are the approved ones | R3 | High | Pass |
-| TC-07 | Links open the right place | R3 | High | Pass, except LinkedIn: needs a person |
+| TC-07 | Links open the right place | R3 | High | Pass. The profile link was opened in a real browser on 2026-12-26 |
 | TC-48 | LinkedIn and GitHub are real links | R3 | High | Pass |
 | TC-49 | Links inside the site have a target | R3, R16, R18 | High | Pass |
 | TC-50 | Links to the first version still lead somewhere | R3 | Medium | Pass |
