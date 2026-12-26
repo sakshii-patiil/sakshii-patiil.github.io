@@ -397,5 +397,11 @@ class WholeRun(unittest.TestCase):
         self.assertEqual({a for path, _, a in FakeGitHub.queries if path == "/site/"}, {None})
 
 
+class SiteMark(unittest.TestCase):
+    def test_the_home_page_has_the_text_the_live_check_looks_for(self):
+        home = Path(__file__).resolve().parents[2] / "docs" / "index.html"
+        self.assertIn(daily.SITE_MARK, home.read_text(encoding="utf-8"))
+
+
 if __name__ == "__main__":
     unittest.main()

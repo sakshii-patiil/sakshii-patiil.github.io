@@ -38,7 +38,7 @@ DECISIONS = Path("documentation/pm-decisions/DECISIONS.md")
 WORKFLOW_PATH = ".github/workflows/daily-update.yml"
 COMMIT_PREFIX = "Daily update:"
 BOT_NAME = "github-actions[bot]"
-SITE_MARK = "<h1>Sakshi Patil</h1>"
+SITE_MARK = "<title>Sakshi Patil"
 
 START = "<!-- daily-update:start {digest} -->"
 END = "<!-- daily-update:end -->"

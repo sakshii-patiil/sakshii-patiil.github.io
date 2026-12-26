@@ -67,7 +67,7 @@ Full round on the new site in `docs/`: `index.html`, `see-me-work.html` and `404
 | R17 No JavaScript | Pass | All five parts show, with no dead control |
 | R18 Hosting | Pass | Relative paths, no build step |
 | R20 Documents | Not tested in this round | Links and privacy only |
-| R21 Workflows | Partly tested | The check job's test commands pass on Windows, and the release step answers "go". They also pass on GitHub, which published the site. The evening schedule and a pull request run have not been seen yet |
+| R21 Workflows | Partly tested | The check job's test commands pass on Windows, and the release step answers "go". They also pass on GitHub, which published the site. The evening schedule has run twice, about 6.5 hours late each time. A pull request run has not been seen yet |
 | Print | Pass | Both pages, from the dark theme: light colours, all parts and details, no menu or Back and Next |
 | Login case removed | Pass | No trace in the pages, styles, scripts or sitemap. `login-bug.html` answers 404 |
 
